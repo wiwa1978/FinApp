@@ -1,0 +1,32 @@
+{
+  "$schema": "./billing-config.schema.json",
+  "version": 1,
+  "enabled": false,
+  "mode": "credits",
+  "maxCredits": 10000,
+  "developmentBypass": false,
+  "features": {
+    "finapp.access": {
+      "name": "Portfolio & Belgian Capital Gains Tax Workspace",
+      "free": "Available to every authenticated account while billing is disabled"
+    }
+  },
+  "subscriptions": {},
+  "creditPackages": {},
+  "transactions": {},
+  "payments": {
+    "provider": "dodo",
+    "environment": "test_mode",
+    "liveApproved": false,
+    "dodo": {
+      "test_mode": {
+        "brands": {},
+        "historicalProductIds": {}
+      },
+      "live_mode": {
+        "brands": {},
+        "historicalProductIds": {}
+      }
+    }
+  }
+}

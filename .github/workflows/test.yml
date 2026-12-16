@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pick-runner:
+    runs-on: ubuntu-latest
+    outputs:
+      runner: ${{ steps.pick.outputs.runner }}
+    steps:
+      - name: Select best available runner
+        id: pick
+        shell: bash
+        env:
+          RUNNER_PICKER_TOKEN: ${{ secrets.RUNNER_PICKER_TOKEN }}
+        run: |
+          set -euo pipefail
+          fallback='["self-hosted","Linux","X64","home"]'
+          if [[ -z "${RUNNER_PICKER_TOKEN}" ]]; then
+            echo "RUNNER_PICKER_TOKEN not set; using default home runner pool."
+            echo "runner=${fallback}" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          runners_json="$(curl -fsSL \
+            -H "Authorization: Bearer ${RUNNER_PICKER_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runners?per_page=100" 2>/dev/null || echo '{"runners":[]}')"
+          selected="$(jq -c '
+            .runners // [] | map(select(.status == "online")) as $online |
+            if ($online | any(.labels | any(.name == "home-omarchy"))) then ["self-hosted","Linux","X64","home-omarchy"]
+            elif ($online | any(.labels | any(.name == "home-runner"))) then ["self-hosted","Linux","X64","home-runner"]
+            else "ubuntu-latest"
+            end
+          ' <<< "${runners_json}")"
+          echo "Selected runner: ${selected}"
+          echo "runner=${selected}" >> "${GITHUB_OUTPUT}"
+
+  test:
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.runner) }}
+    timeout-minutes: 15
+
+    env:
+      NODE_ENV: test
+      APP_URL: http://127.0.0.1:3100
+      API_URL: http://127.0.0.1:8787
+      ADMIN_APP_URL: http://127.0.0.1:3101
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:8787
+      NEXT_PUBLIC_APP_NAME: SaaS Platform Test
+      NEXT_PUBLIC_MAIN_APP_URL: http://127.0.0.1:3100
+      BETTER_AUTH_SECRET: test-better-auth-secret-at-least-16
+      JWT_SECRET: test-jwt-secret-at-least-16
+      JWT_ISSUER: api-test
+      JWT_AUDIENCE: test-clients
+      ADMIN_ALLOWLIST: owner@example.test,admin@example.test
+      AZURE_PRIVACY_EXPORT_STORAGE_CONNECTION_STRING: UseDevelopmentStorage=true
+      AZURE_PRIVACY_EXPORT_STORAGE_CONTAINER: privacy-exports
+      DODO_PAYMENTS_API_KEY: test-dodo-api-key
+      DODO_PAYMENTS_WEBHOOK_SECRET: test-dodo-webhook-secret
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.13.0
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.3.9
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Schema and workflow checks
+        run: bun run db:check && bun run check:workflow-actions
+
+      - name: Typecheck
+        run: bun run typecheck:all
+
+      - name: Lint
+        run: bun run lint:strict
+
+      - name: Unit tests
+        run: bun run test:all
