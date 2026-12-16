@@ -8,7 +8,7 @@ import { TransactionCartProvider } from "@/components/providers/transaction-cart
 import { getMyApplicationConfigForLayoutServer } from "@/lib/api/me.server";
 import { getServerSession } from "@/lib/auth-session";
 import { CreditApprovalProvider } from "@/components/providers/credit-approval-provider";
-import { productShellMetadata } from "@/composition/product-shell";
+import { productShellMetadata, ProductShellProvider } from "@/composition/product-shell";
 import { UserDateTimeProvider } from "@/components/providers/date-time-provider";
 
 export const metadata: Metadata = {
@@ -35,10 +35,10 @@ export default async function DashboardLayout({
     <UserDateTimeProvider initialPreferences={session.user}>
     <DashboardNavProvider initialApplicationConfig={applicationConfig}>
       <TransactionCartProvider userId={session.user.id} initialApplicationConfig={applicationConfig}>
-        <CreditApprovalProvider userId={session.user.id}><DashboardSidebar>
+        <CreditApprovalProvider userId={session.user.id}><ProductShellProvider><DashboardSidebar>
           <BackendBannerNotification locale={locale} />
           {children}
-        </DashboardSidebar></CreditApprovalProvider>
+        </DashboardSidebar></ProductShellProvider></CreditApprovalProvider>
       </TransactionCartProvider>
     </DashboardNavProvider>
     </UserDateTimeProvider>

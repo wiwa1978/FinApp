@@ -13,10 +13,10 @@ export function BackendSidebarHeader() {
   const collapsed = state === "collapsed";
 
   return (
-    <SidebarHeader>
+    <SidebarHeader className="h-14 justify-center p-0">
       <SidebarGroupLabel
             className={cn(
-              "text-primary flex flex-col items-start justify-center py-6",
+              "text-primary flex h-14 flex-col items-start justify-center py-0",
               // Use less padding when collapsed, more when expanded
               collapsed ? "px-2" : "px-6",
               // Prevent hiding and shifting in collapsed state

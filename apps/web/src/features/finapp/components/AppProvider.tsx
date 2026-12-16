@@ -75,6 +75,14 @@ function getDefaultTaxYear(): number {
 }
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const existing = useContext(AppContext);
+  if (existing) {
+    return <>{children}</>;
+  }
+  return <AppProviderInner>{children}</AppProviderInner>;
+}
+
+function AppProviderInner({ children }: { children: React.ReactNode }) {
   const nextIntlLocale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -303,6 +311,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+}
+
+export function useAppOptional(): AppContextValue | null {
+  return useContext(AppContext);
 }
 
 export function useApp(): AppContextValue {

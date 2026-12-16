@@ -5,6 +5,7 @@ const providerMocks = vi.hoisted(() => ({
   DashboardNavProvider: vi.fn(),
   TransactionCartProvider: vi.fn(),
   UserDateTimeProvider: vi.fn(),
+  ProductShellProvider: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
@@ -15,6 +16,10 @@ vi.mock("@/components/providers/transaction-cart-provider", () => ({ Transaction
 vi.mock("@/components/providers/date-time-provider", () => ({ UserDateTimeProvider: providerMocks.UserDateTimeProvider }));
 vi.mock("@/components/layout/backend/shared/dashboard-sidebar", () => ({ DashboardSidebar: vi.fn() }));
 vi.mock("@/components/layout/backend/shared/backend-banner-notification", () => ({ BackendBannerNotification: vi.fn() }));
+vi.mock("@/composition/product-shell", () => ({
+  productShellMetadata: { title: "Test", description: "Test" },
+  ProductShellProvider: providerMocks.ProductShellProvider,
+}));
 
 import DashboardLayout from "../../src/app/[locale]/(backend)/layout";
 import { DashboardNavProvider } from "../../src/components/providers/backend-nav-provider";
