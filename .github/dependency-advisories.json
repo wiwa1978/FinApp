@@ -6,6 +6,27 @@
       "owner": "platform",
       "reason": "Used by ESLint and Redocly tooling; the fix needs minimatch 11, a major upgrade typescript-estree does not accept yet. Patterns come from our own config, not users.",
       "expiresAt": "2027-05-01"
+    },
+    {
+      "id": "GHSA-c859-jr93-m5j4",
+      "package": "minimatch",
+      "owner": "platform",
+      "reason": "Used by ESLint and Redocly tooling; the fix needs minimatch >11.0.7, a major upgrade typescript-estree does not accept yet. Patterns come from our own config, not users.",
+      "expiresAt": "2027-05-01"
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "owner": "product",
+      "reason": "Transitive dependency of exceljs@4.4.0 via archiver/rimraf (requires glob ^7.1.4); fix requires glob >14.0.5. Only used with internal/in-memory xlsx buffers, not user-supplied glob patterns.",
+      "expiresAt": "2027-05-01"
+    },
+    {
+      "id": "GHSA-2756-j7rr-9464",
+      "package": "unzipper",
+      "owner": "product",
+      "reason": "Transitive dependency of exceljs@4.4.0 (requires ^0.10.11); fix requires 0.12.5. ExcelJS only reads xlsx buffers into memory and never extracts entries to disk.",
+      "expiresAt": "2027-05-01"
     }
   ]
 }

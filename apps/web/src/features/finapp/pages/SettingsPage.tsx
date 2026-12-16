@@ -7,16 +7,12 @@ import {
   Bell,
   Briefcase,
   Building2,
-  Check,
   Database,
   Edit2,
   FileSpreadsheet,
   Landmark,
-  Monitor,
-  Moon,
   Palette,
   Plus,
-  Sun,
   Trash2,
   Users,
   Wallet,
@@ -24,7 +20,8 @@ import {
 import { useApp } from "@/features/finapp/components/AppProvider";
 import { BackupRestorePanel } from "@/features/finapp/components/portfolio/BackupRestorePanel";
 import { EnableBankingSection } from "@/features/finapp/components/banking/EnableBankingSection";
-import { COLOR_THEMES } from "@product/contracts";
+import { AppearanceThemePicker } from "@/features/finapp/components/settings/AppearanceThemePicker";
+import { TaxpayersSettingsSection } from "@/features/finapp/components/settings/TaxpayersSettingsSection";
 import {
   DEFAULT_BROKER_FEE_SCHEDULES,
   DEFAULT_BROKER_TAX_REGIME,
@@ -755,146 +752,20 @@ export default function SettingsPage() {
               {isNl ? "WEERGAVE" : "APPEARANCE"}
             </div>
             <div className={`${cardClass} space-y-6`}>
-              {/* Color theme · 20 themes */}
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="text-sm font-semibold" style={{ color: "var(--app-text)" }}>
-                      {isNl ? "Kleurthema · 20 thema's" : "Color theme · 20 themes"}
-                    </div>
-                    <div className="text-xs" style={{ color: "var(--app-text-muted)" }}>
-                      {isNl
-                        ? "Elk thema bevat een zorgvuldig gekozen Donker en Licht palet."
-                        : "Every theme includes curated Dark and Light palettes."}
-                    </div>
-                  </div>
-
-                  {/* Light / Dark / System Segmented Control */}
-                  <div
-                    role="radiogroup"
-                    aria-label={messages.shell.themeLabel}
-                    className="inline-flex items-center rounded-full border p-0.5 text-xs"
-                    style={{
-                      backgroundColor: "var(--app-surface-alt)",
-                      borderColor: "var(--app-border)",
-                    }}
-                  >
-                    {(
-                      [
-                        { id: "light", icon: Sun, label: messages.shell.themeLight },
-                        { id: "dark", icon: Moon, label: messages.shell.themeDark },
-                        { id: "system", icon: Monitor, label: messages.shell.themeSystem },
-                      ] as const
-                    ).map((opt) => {
-                      const Icon = opt.icon;
-                      const selected = theme === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          onClick={() => setTheme(opt.id)}
-                          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium transition"
-                          style={
-                            selected
-                              ? {
-                                  backgroundColor: "var(--app-surface-elevated)",
-                                  color: "var(--app-text)",
-                                }
-                              : { color: "var(--app-text-muted)" }
-                          }
-                        >
-                          <Icon className="h-3.5 w-3.5" />
-                          <span>{opt.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* 20-Theme Preview Grid */}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {COLOR_THEMES.map((t) => {
-                    const p = t[resolvedTheme];
-                    const isSelected = colorTheme === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setColorTheme(t.id)}
-                        className="group relative flex flex-col rounded-xl border p-2.5 text-left transition"
-                        style={{
-                          backgroundColor: p.surface,
-                          borderColor: isSelected ? p.accent : p.border,
-                          boxShadow: isSelected ? `0 0 0 1px ${p.accent}` : undefined,
-                        }}
-                      >
-                        {/* Mini dashboard preview */}
-                        <div
-                          className="flex h-14 w-full gap-1.5 rounded-lg p-2"
-                          style={{ backgroundColor: p.bg }}
-                        >
-                          {/* Mini sidebar */}
-                          <div
-                            className="flex w-7 flex-col gap-1 rounded p-1"
-                            style={{ backgroundColor: p.surfaceAlt }}
-                          >
-                            <span
-                              className="h-1 w-full rounded-full"
-                              style={{ backgroundColor: p.accent }}
-                            />
-                            <span
-                              className="h-1 w-3/4 rounded-full opacity-40"
-                              style={{ backgroundColor: p.textMuted }}
-                            />
-                            <span
-                              className="h-1 w-2/3 rounded-full opacity-40"
-                              style={{ backgroundColor: p.textMuted }}
-                            />
-                          </div>
-                          {/* Mini content */}
-                          <div className="flex flex-1 flex-col justify-between">
-                            <span
-                              className="h-1.5 w-2/3 rounded-full"
-                              style={{ backgroundColor: p.text }}
-                            />
-                            <div className="grid grid-cols-3 gap-1">
-                              <span
-                                className="h-4 rounded"
-                                style={{ backgroundColor: p.chart1 }}
-                              />
-                              <span
-                                className="h-4 rounded"
-                                style={{ backgroundColor: p.chart2 }}
-                              />
-                              <span
-                                className="h-4 rounded"
-                                style={{ backgroundColor: p.chart3 }}
-                              />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="mt-2 flex items-center justify-between px-0.5">
-                          <span
-                            className="truncate text-xs font-medium"
-                            style={{ color: p.text }}
-                          >
-                            {t.name}
-                          </span>
-                          {isSelected && (
-                            <span
-                              className="h-2 w-2 shrink-0 rounded-full"
-                              style={{ backgroundColor: p.accent }}
-                            />
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <AppearanceThemePicker
+                isNl={isNl}
+                theme={theme}
+                resolvedTheme={resolvedTheme}
+                colorTheme={colorTheme}
+                setTheme={setTheme}
+                setColorTheme={setColorTheme}
+                labels={{
+                  themeLabel: messages.shell.themeLabel,
+                  themeLight: messages.shell.themeLight,
+                  themeDark: messages.shell.themeDark,
+                  themeSystem: messages.shell.themeSystem,
+                }}
+              />
 
               <div
                 className="grid gap-4 border-t pt-5 sm:grid-cols-2"
@@ -1097,105 +968,33 @@ export default function SettingsPage() {
           </section>
 
           {/* 5. BELASTINGPLICHTIGEN */}
-          <section id="belastingplichtigen" className="scroll-mt-20 space-y-2.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              {messages.settings.taxpayersSection}
-            </div>
-            <div className={cardClass}>
-              <div className="space-y-2">
-                {taxpayers.map((tp) => (
-                  <div
-                    key={tp.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-[var(--app-border)] dark:bg-[var(--app-surface-alt)]"
-                  >
-                    {editingTaxpayerId === tp.id ? (
-                      <div className="flex flex-1 items-center gap-2">
-                        <input
-                          type="text"
-                          value={editingTaxpayerName}
-                          onChange={(e) =>
-                            setEditingTaxpayerName(e.target.value)
-                          }
-                          className={`w-full max-w-xs ${inputClass}`}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => void handleRenameTaxpayer(tp.id)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white"
-                        >
-                          <Check className="h-3.5 w-3.5" />
-                          {messages.settings.saveButton}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingTaxpayerId(null)}
-                          className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs dark:border-[var(--app-border)]"
-                        >
-                          {messages.settings.cancelButton}
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                          {tp.name}
-                        </span>
-                        {tp.isDefault && (
-                          <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-300">
-                            {messages.settings.defaultBadge}
-                          </span>
-                        )}
-                      </div>
-                    )}
-
-                    {editingTaxpayerId !== tp.id && (
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditingTaxpayerId(tp.id);
-                            setEditingTaxpayerName(tp.name);
-                          }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700 hover:bg-slate-100 dark:border-[var(--app-border)] dark:bg-[var(--app-surface)] dark:text-slate-300"
-                        >
-                          <Edit2 className="h-3 w-3" />
-                          {messages.settings.editButton}
-                        </button>
-                        {taxpayers.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => void handleDeleteTaxpayer(tp.id)}
-                            className="rounded-lg border border-rose-500/30 p-1.5 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/60"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              <form
-                onSubmit={(e) => void handleAddTaxpayer(e)}
-                className="mt-4 flex gap-2"
-              >
-                <input
-                  type="text"
-                  value={newTaxpayerName}
-                  onChange={(e) => setNewTaxpayerName(e.target.value)}
-                  placeholder={messages.settings.addTaxpayerPlaceholder}
-                  className={`w-full max-w-xs ${inputClass}`}
-                />
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 dark:bg-white dark:text-[#111211]"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>{messages.settings.addTaxpayerButton}</span>
-                </button>
-              </form>
-            </div>
-          </section>
+          <TaxpayersSettingsSection
+            taxpayers={taxpayers}
+            editingTaxpayerId={editingTaxpayerId}
+            editingTaxpayerName={editingTaxpayerName}
+            newTaxpayerName={newTaxpayerName}
+            cardClass={cardClass}
+            inputClass={inputClass}
+            labels={{
+              taxpayersSection: messages.settings.taxpayersSection,
+              saveButton: messages.settings.saveButton,
+              cancelButton: messages.settings.cancelButton,
+              defaultBadge: messages.settings.defaultBadge,
+              editButton: messages.settings.editButton,
+              addTaxpayerPlaceholder: messages.settings.addTaxpayerPlaceholder,
+              addTaxpayerButton: messages.settings.addTaxpayerButton,
+            }}
+            onStartEdit={(id, name) => {
+              setEditingTaxpayerId(id);
+              setEditingTaxpayerName(name);
+            }}
+            onCancelEdit={() => setEditingTaxpayerId(null)}
+            onChangeEditingName={setEditingTaxpayerName}
+            onChangeNewName={setNewTaxpayerName}
+            onRenameTaxpayer={handleRenameTaxpayer}
+            onDeleteTaxpayer={handleDeleteTaxpayer}
+            onAddTaxpayer={handleAddTaxpayer}
+          />
 
           {/* 6. GEGEVENS & PRIVACY */}
           <section id="gegevens" className="scroll-mt-20 space-y-2.5">

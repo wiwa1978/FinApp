@@ -34,7 +34,7 @@
     "@babel/core": "7.29.7",
     "baseline-browser-mapping": "2.11.29",
     "decode-uri-component": "0.5.0",
-    "fast-xml-parser": "^5.12.0"
+    "fast-xml-parser": "^5.12.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.0",
@@ -60,9 +60,10 @@
     "test:api": "bun run --cwd apps/api test",
     "test:web": "bun run --cwd apps/web test",
     "test:admin": "bun run --cwd apps/admin test",
-    "test:packages": "bun run --cwd packages/frontend-shared test",
+    "test:packages": "bun run --cwd packages/frontend-shared test && bun run --cwd packages/product-core test && bun run --cwd packages/product-contracts test",
+    "test:packages:coverage": "bun run --cwd packages/frontend-shared test:coverage && bun run --cwd packages/product-core test:coverage && bun run --cwd packages/product-contracts test:coverage",
     "test:all": "bunx concurrently --kill-others-on-fail -n api,web,admin,packages -c cyan,magenta,green,blue \"bun run test:api\" \"bun run test:web\" \"bun run test:admin\" \"bun run test:packages\"",
-    "test:coverage": "bunx concurrently --kill-others-on-fail -n api,web,admin,packages -c cyan,magenta,green,blue \"bun run --cwd apps/api test:coverage\" \"bun run --cwd apps/web test:coverage\" \"bun run --cwd apps/admin test:coverage\" \"bun run --cwd packages/frontend-shared test:coverage\"",
+    "test:coverage": "bunx concurrently --kill-others-on-fail -n api,web,admin,packages -c cyan,magenta,green,blue \"bun run --cwd apps/api test:coverage\" \"bun run --cwd apps/web test:coverage\" \"bun run --cwd apps/admin test:coverage\" \"bun run test:packages:coverage\"",
     "test:e2e:web": "bun run --cwd apps/web test:e2e",
     "test:e2e:admin": "bun run --cwd apps/admin test:e2e",
     "test:e2e:all": "bun run test:e2e:web && bun run test:e2e:admin",
