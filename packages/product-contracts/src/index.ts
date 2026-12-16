@@ -14,6 +14,7 @@ export * from "./contracts/calculators";
 export * from "./contracts/import";
 export * from "./contracts/instruments";
 export * from "./contracts/markets";
+export * from "./contracts/screener";
 export * from "./contracts/simulation";
 export * from "./contracts/taxpayers";
 export * from "./contracts/transactions";

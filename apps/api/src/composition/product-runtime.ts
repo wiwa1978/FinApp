@@ -8,6 +8,7 @@ import { createBankingRouter } from "../product/routes/banking";
 import { createInstrumentsRouter } from "../product/routes/instruments";
 import { createMarketsRouter } from "../product/routes/markets";
 import { createPortfolioRouter } from "../product/routes/portfolio";
+import { createScreenerRouter } from "../product/routes/screener";
 import { createTaxesRouter } from "../product/routes/taxes";
 import { createTransactionsRouter } from "../product/routes/transactions";
 import { exportDatabaseBackup, resetDatabase } from "../product/services/backup";
@@ -18,6 +19,7 @@ export function createProductRuntime(services: PlatformServices): readonly Platf
   router.route("/", createPortfolioRouter(services.db));
   router.route("/", createInstrumentsRouter(services.db));
   router.route("/", createMarketsRouter());
+  router.route("/", createScreenerRouter(services.db));
   router.route("/", createTransactionsRouter(services.db));
   router.route("/", createTaxesRouter(services.db));
   router.route("/", createAnalyticsRouter(services.db));

@@ -13,6 +13,7 @@ const OptimizerPage = dynamic(() => import("@/features/finapp/pages/OptimizerPag
 const AnalysePage = dynamic(() => import("@/features/finapp/pages/AnalysePage"));
 const DividendPage = dynamic(() => import("@/features/finapp/pages/DividendPage"));
 const MarktenPage = dynamic(() => import("@/features/finapp/pages/MarktenPage"));
+const ScreenerPage = dynamic(() => import("@/features/finapp/pages/ScreenerPage"));
 const VolglijstPage = dynamic(() => import("@/features/finapp/pages/VolglijstPage"));
 const LerenPage = dynamic(() => import("@/features/finapp/pages/LerenPage"));
 const SettingsPage = dynamic(() => import("@/features/finapp/pages/SettingsPage"));
@@ -43,6 +44,7 @@ export const productRouteContributions: readonly PlatformWebContribution[] = [
       { id: "finapp-analyse", path: "/extensions/analyse", render: () => wrap(AnalysePage) },
       { id: "finapp-dividend", path: "/extensions/dividend", render: () => wrap(DividendPage) },
       { id: "finapp-markten", path: "/extensions/markten", render: () => wrap(MarktenPage) },
+      { id: "finapp-screener", path: "/extensions/screener", render: () => wrap(ScreenerPage) },
       { id: "finapp-volglijst", path: "/extensions/volglijst", render: () => wrap(VolglijstPage) },
       { id: "finapp-leren", path: "/extensions/leren", render: () => wrap(LerenPage) },
       { id: "finapp-settings", path: "/extensions/settings", render: () => wrap(SettingsPage) },

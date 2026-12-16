@@ -26,6 +26,7 @@ const FINAPP_ROUTE_PREFIXES = [
   "/analyse",
   "/dividend",
   "/markten",
+  "/screener",
   "/volglijst",
   "/leren",
   "/settings",
