@@ -5,7 +5,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
     id: "finapp",
     hiddenSidebarPaths: ["/dashboard"],
     navigation: [
-      // BANKEN
+      // BANKEN (Silver+)
       {
         id: "finapp-bank-home",
         href: "/extensions/bank/home",
@@ -13,6 +13,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "Home",
         groupKey: "finapp.nav.groupBanking",
         order: 10,
+        requiredCapability: "finapp.banking",
       },
       {
         id: "finapp-bank-spending",
@@ -21,6 +22,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "PieChart",
         groupKey: "finapp.nav.groupBanking",
         order: 20,
+        requiredCapability: "finapp.banking",
       },
       {
         id: "finapp-bank-budget",
@@ -29,6 +31,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "CreditCard",
         groupKey: "finapp.nav.groupBanking",
         order: 30,
+        requiredCapability: "finapp.banking",
       },
       {
         id: "finapp-bank-transactions",
@@ -37,6 +40,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "ArrowLeftRight",
         groupKey: "finapp.nav.groupBanking",
         order: 40,
+        requiredCapability: "finapp.banking",
       },
       {
         id: "finapp-bank-insights",
@@ -45,6 +49,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "TrendingUp",
         groupKey: "finapp.nav.groupBanking",
         order: 50,
+        requiredCapability: "finapp.banking",
       },
 
       // PORTEFEUILLE
@@ -64,6 +69,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         groupKey: "finapp.nav.groupPortfolio",
         order: 110,
         activePaths: ["/extensions/beleggingen", "/extensions/portfolio"],
+        requiredCapability: "finapp.portfolio.core",
       },
       {
         id: "finapp-analyse",
@@ -72,6 +78,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "PieChart",
         groupKey: "finapp.nav.groupPortfolio",
         order: 120,
+        requiredCapability: "finapp.portfolio.analytics",
       },
       {
         id: "finapp-dividend",
@@ -80,6 +87,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "Coins",
         groupKey: "finapp.nav.groupPortfolio",
         order: 130,
+        requiredCapability: "finapp.portfolio.analytics",
       },
       {
         id: "finapp-belastingen",
@@ -89,6 +97,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         groupKey: "finapp.nav.groupPortfolio",
         order: 140,
         activePaths: ["/extensions/belastingen", "/extensions/simuleren"],
+        requiredCapability: "finapp.taxes",
       },
 
       // ONTDEKKEN
@@ -99,6 +108,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "Globe",
         groupKey: "finapp.nav.groupDiscover",
         order: 200,
+        requiredCapability: "finapp.markets.basic",
       },
       {
         id: "finapp-screener",
@@ -108,6 +118,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         groupKey: "finapp.nav.groupDiscover",
         order: 205,
         activePaths: ["/extensions/screener", "/extensions/screener/stock", "/extensions/screener/compare"],
+        requiredCapability: "finapp.screener",
       },
       {
         id: "finapp-etf-screener",
@@ -117,6 +128,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         groupKey: "finapp.nav.groupDiscover",
         order: 207,
         activePaths: ["/extensions/etf-screener", "/extensions/etf-screener/diversity"],
+        requiredCapability: "finapp.screener",
       },
       {
         id: "finapp-volglijst",
@@ -125,6 +137,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "Star",
         groupKey: "finapp.nav.groupDiscover",
         order: 220,
+        requiredCapability: "finapp.markets.basic",
       },
       {
         id: "finapp-leren",
@@ -133,6 +146,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "BookOpen",
         groupKey: "finapp.nav.groupDiscover",
         order: 230,
+        requiredCapability: "finapp.markets.basic",
       },
 
       // BEHEER
@@ -143,6 +157,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "Upload",
         groupKey: "finapp.nav.groupManage",
         order: 300,
+        requiredCapability: "finapp.portfolio.core",
       },
       {
         id: "finapp-settings",
@@ -151,6 +166,7 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
         iconKey: "SlidersHorizontal",
         groupKey: "finapp.nav.groupManage",
         order: 310,
+        requiredCapability: "finapp.portfolio.core",
       },
     ],
     messages: {
@@ -179,6 +195,12 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
             groupManage: "Manage",
             import: "Import",
             workspaceSettings: "Tax & Broker Settings",
+            groupCalculators: "Calculators",
+            calcCgt: "10% Capital Gains Tax",
+            calcTob: "TOB & Broker Comparator",
+            calcDividend: "Dividend RV & Recovery",
+            calcFire: "Compounding & FIRE",
+            calcMortgage: "Mortgage & Property",
           },
         },
       },
@@ -207,6 +229,12 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
             groupManage: "Beheer",
             import: "Importeren",
             workspaceSettings: "Fiscale instellingen",
+            groupCalculators: "Calculatoren",
+            calcCgt: "10% Meerwaardebelasting",
+            calcTob: "TOB & Broker Comparator",
+            calcDividend: "Dividend RV & Recuperatie",
+            calcFire: "Samengestelde groei & FIRE",
+            calcMortgage: "Hypothecaire lening",
           },
         },
       },
@@ -235,6 +263,12 @@ export const productWebContributions: readonly PlatformWebContribution[] = [
             groupManage: "Gestion",
             import: "Importer",
             workspaceSettings: "Paramètres fiscaux",
+            groupCalculators: "Calculateurs",
+            calcCgt: "Taxe plus-value 10%",
+            calcTob: "Comparateur TOB & Courtiers",
+            calcDividend: "Dividendes & Récupération",
+            calcFire: "Intérêts composés & FIRE",
+            calcMortgage: "Crédit hypothécaire",
           },
         },
       },

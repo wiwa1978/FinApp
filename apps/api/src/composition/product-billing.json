@@ -8,6 +8,46 @@
   "features": {
     "finapp.access": {
       "name": "Portfolio & Belgian Capital Gains Tax Workspace",
+      "free": "Base authenticated workspace access"
+    },
+    "finapp.portfolio.core": {
+      "name": "Portfolio Core (Overview, Investments, Import, Settings)",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.portfolio.analytics": {
+      "name": "Portfolio Analytics & Dividend Tracker",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.taxes": {
+      "name": "Belgian Capital Gains Tax, Simulator & Tax Return PDF",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.banking": {
+      "name": "Personal Banking, Spending, Budgets & Insights",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.markets.basic": {
+      "name": "Markets Overview, Watchlist & Learning Hub",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.screener": {
+      "name": "Stock & ETF Screener",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.optimizer": {
+      "name": "Tax-Gain / Tax-Loss Optimizer & Multi-Year Scenarios",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.calculators.basic": {
+      "name": "Basic Calculators (10% CGT & TOB/Broker Comparator)",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.calculators.dividend": {
+      "name": "Dividend RV & Exemption Recovery Calculator",
+      "free": "Available to every authenticated account while billing is disabled"
+    },
+    "finapp.calculators.advanced": {
+      "name": "Advanced Calculators (Compounding/FIRE & Mortgage/Property)",
       "free": "Available to every authenticated account while billing is disabled"
     }
   },

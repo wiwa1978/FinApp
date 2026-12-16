@@ -9,7 +9,8 @@ export default function BreadcrumbPageClient() {
   const path = usePathname();
   const t = useTranslations('breadcrumb');
 
-  const segments = getPathSegments(path);
+  const rawSegments = getPathSegments(path);
+  const segments = rawSegments.filter((s) => s !== "extensions");
 
   // If no segments, default to dashboard
   if (segments.length === 0) {
@@ -33,14 +34,17 @@ export default function BreadcrumbPageClient() {
         const translated = t.has(key) ? t(key) : segment;
         const capitalized = translated.charAt(0).toUpperCase() + translated.slice(1);
         
-        // Build the path for this segment
-        const segmentPath = '/' + segments.slice(0, index + 1).join('/');
+        // Build the path for this segment (preserve /extensions prefix when present)
+        const hasExtensionsPrefix = rawSegments[0] === "extensions";
+        const segmentPath =
+          (hasExtensionsPrefix ? "/extensions/" : "/") +
+          segments.slice(0, index + 1).join("/");
 
         if (isLast) {
           // Last segment - render as page (not clickable)
           return (
             <BreadcrumbItem key={segment}>
-              <BreadcrumbPage className="text-foreground text-sm font-medium">
+              <BreadcrumbPage className="text-foreground whitespace-nowrap text-xs font-medium">
                 {capitalized}
               </BreadcrumbPage>
             </BreadcrumbItem>
@@ -52,7 +56,7 @@ export default function BreadcrumbPageClient() {
               <BreadcrumbItem>
                 <BreadcrumbLink 
                   href={segmentPath}
-                  className="text-muted-foreground hover:text-foreground text-sm font-medium"
+                  className="text-muted-foreground hover:text-foreground whitespace-nowrap text-xs font-medium"
                 >
                   {capitalized}
                 </BreadcrumbLink>

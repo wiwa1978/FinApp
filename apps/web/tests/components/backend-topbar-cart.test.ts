@@ -69,6 +69,7 @@ vi.mock("../../src/components/providers/transaction-cart-provider", () => ({
 vi.mock("../../src/components/layout/backend/shared/backend-topbar-breadcrumbs", () => ({ BackendTopbarBreadcrumbs: () => null }));
 vi.mock("../../src/components/layout/backend/shared/backend-topbar-appswitcher", () => ({ BackendTopbarAppSwitcher: () => null }));
 vi.mock("../../src/components/layout/backend/shared/backend-topbar-notifications", () => ({ BackendTopbarNotifications: () => null }));
+vi.mock("../../src/components/layout/backend/shared/backend-topbar-marketplace", () => ({ BackendTopbarMarketplace: () => null }));
 vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: () => (key: string, values?: Record<string, string | number>) => {

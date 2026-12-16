@@ -20,6 +20,7 @@ const StockDetailPage = dynamic(() => import("@/features/finapp/pages/StockDetai
 const VolglijstPage = dynamic(() => import("@/features/finapp/pages/VolglijstPage"));
 const LerenPage = dynamic(() => import("@/features/finapp/pages/LerenPage"));
 const SettingsPage = dynamic(() => import("@/features/finapp/pages/SettingsPage"));
+const CalculatorsPage = dynamic(() => import("@/features/finapp/pages/CalculatorsPage"));
 const BankHomePage = dynamic(() => import("@/features/finapp/pages/BankHomePage"));
 const BankTransactionsPage = dynamic(() => import("@/features/finapp/pages/BankTransactionsPage"));
 const BankSpendingPage = dynamic(() => import("@/features/finapp/pages/BankSpendingPage"));
@@ -54,6 +55,7 @@ export const productRouteContributions: readonly PlatformWebContribution[] = [
       { id: "finapp-volglijst", path: "/extensions/volglijst", render: () => wrap(VolglijstPage) },
       { id: "finapp-leren", path: "/extensions/leren", render: () => wrap(LerenPage) },
       { id: "finapp-settings", path: "/extensions/settings", render: () => wrap(SettingsPage) },
+      { id: "finapp-calculators", path: "/extensions/calculators", render: () => wrap(CalculatorsPage) },
       { id: "finapp-bank-home", path: "/extensions/bank/home", render: () => wrap(BankHomePage) },
       { id: "finapp-bank-transactions", path: "/extensions/bank/transactions", render: () => wrap(BankTransactionsPage) },
       { id: "finapp-bank-spending", path: "/extensions/bank/spending", render: () => wrap(BankSpendingPage) },

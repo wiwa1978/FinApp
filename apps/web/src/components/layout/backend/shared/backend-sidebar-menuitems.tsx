@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   SidebarGroupLabel,
   SidebarMenuButton,
@@ -15,19 +15,26 @@ import { useDashboardNav } from "@/components/providers/backend-nav-provider";
 export default function BackendSidebarMenuItems() {
   const t = useTranslations();
   const path = usePathname();
+  const searchParams = useSearchParams();
   const { setOpenMobile, isMobile } = useSidebar();
   const { navItems } = useDashboardNav();
 
   type DashboardNavItemWithActive = typeof navItems[number] & { active: boolean };
 
   const normalizedPath = stripLocaleFromPath(path);
+  const currentTab = searchParams.get("tab");
 
-  const items: DashboardNavItemWithActive[] = navItems.map((item) => ({
-    ...item,
-    active: [item.url, ...(item.activePaths ?? [])].some(
-      (prefix) => normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`),
-    ),
-  }));
+  const items: DashboardNavItemWithActive[] = navItems.map((item) => {
+    const [baseUrl, query] = item.url.split("?");
+    const active = query
+      ? normalizedPath === baseUrl &&
+        new URLSearchParams(query).get("tab") === currentTab
+      : [item.url, ...(item.activePaths ?? [])].some(
+          (prefix) =>
+            normalizedPath === prefix || normalizedPath.startsWith(`${prefix}/`),
+        );
+    return { ...item, active };
+  });
 
   const grouped: Array<{ groupKey: string | null; items: DashboardNavItemWithActive[] }> = [];
   const groupIndexByKey = new Map<string, number>();

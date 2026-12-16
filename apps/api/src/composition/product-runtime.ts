@@ -11,6 +11,8 @@ import { createPortfolioRouter } from "../product/routes/portfolio";
 import { createScreenerRouter } from "../product/routes/screener";
 import { createTaxesRouter } from "../product/routes/taxes";
 import { createTransactionsRouter } from "../product/routes/transactions";
+import { createAdminTierRouter } from "../product/routes/adminTiers";
+import { resolveTierCapabilitiesForUser } from "../product/services/tierMatrix";
 import { exportDatabaseBackup, resetDatabase } from "../product/services/backup";
 
 export function createProductRuntime(services: PlatformServices): readonly PlatformApiModule[] {
@@ -29,7 +31,12 @@ export function createProductRuntime(services: PlatformServices): readonly Platf
     {
       id: "finapp",
       capabilities: productCatalog.capabilities,
-      resolveCapabilities: services.capabilityService.resolveForUser,
+      resolveCapabilities: (userId: string) =>
+        resolveTierCapabilitiesForUser(
+          services.db,
+          userId,
+          services.capabilityService.resolveForUser
+        ),
       privacy: {
         async exportUserData(userId: string) {
           return exportDatabaseBackup(services.db, userId);
@@ -45,6 +52,12 @@ export function createProductRuntime(services: PlatformServices): readonly Platf
           access: "user",
           router,
           entitlements: productCatalog.entitlements,
+        },
+        {
+          id: "finapp-admin",
+          mountPath: "/admin/finapp",
+          access: "admin",
+          router: createAdminTierRouter(services.db),
         },
       ],
     },
