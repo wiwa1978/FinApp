@@ -208,6 +208,7 @@ export const nlMessages: Messages = {
     navTaxes: "Belastingen",
     navMarkets: "Markten",
     navScreener: "Stock screener",
+    navEtfScreener: "ETF screener",
     navWatchlist: "Volglijst",
     navLearn: "Leren",
     navImport: "Importeren",

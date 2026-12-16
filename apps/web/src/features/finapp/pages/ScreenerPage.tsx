@@ -1,18 +1,22 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  GitCompareArrows,
   Loader2,
   Plus,
   RefreshCw,
   Search,
+  Star,
   Trash2,
 } from "lucide-react";
-import { finappFetch } from "@/features/finapp/lib/api";
+import { finappFetch, finappHref } from "@/features/finapp/lib/api";
 import { useApp } from "@/features/finapp/components/AppProvider";
+import { useWatchlistToggle } from "@/features/finapp/hooks/useWatchlistToggle";
 import type {
   ScreenerGroup,
   ScreenerResponse,
@@ -87,6 +91,8 @@ function getGroupBadgeClass(group: ScreenerGroup): string {
   switch (group) {
     case "BEL20":
       return "bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/20";
+    case "EUROPE":
+      return "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/20";
     case "GLOBAL":
       return "bg-blue-500/12 text-blue-700 dark:text-blue-300 border-blue-500/20";
     case "CUSTOM":
@@ -95,8 +101,10 @@ function getGroupBadgeClass(group: ScreenerGroup): string {
 }
 
 export default function ScreenerPage() {
+  const router = useRouter();
   const { locale } = useApp();
   const isNl = locale === "nl";
+  const { isStarred, togglingSymbol, toggleWatchlist } = useWatchlistToggle();
 
   const [items, setItems] = useState<ScreenerStockItem[]>([]);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
@@ -116,6 +124,25 @@ export default function ScreenerPage() {
   const [addingSymbol, setAddingSymbol] = useState<string | null>(null);
   const [addError, setAddError] = useState<string | null>(null);
   const [removingSymbol, setRemovingSymbol] = useState<string | null>(null);
+  const [selectedForCompare, setSelectedForCompare] = useState<string[]>([]);
+
+  const toggleCompareSymbol = (symbol: string) => {
+    setSelectedForCompare((prev) => {
+      if (prev.includes(symbol)) {
+        return prev.filter((s) => s !== symbol);
+      }
+      if (prev.length >= 5) return prev;
+      return [...prev, symbol];
+    });
+  };
+
+  const openCompare = () => {
+    const qs =
+      selectedForCompare.length > 0
+        ? `?symbols=${encodeURIComponent(selectedForCompare.join(","))}`
+        : "";
+    router.push(finappHref(`/screener/compare${qs}`));
+  };
 
   const loadScreener = useCallback(async (forceRefresh = false) => {
     try {
@@ -285,6 +312,7 @@ export default function ScreenerPage() {
     return {
       ALL: items.length,
       BEL20: items.filter((i) => i.group === "BEL20").length,
+      EUROPE: items.filter((i) => i.group === "EUROPE").length,
       GLOBAL: items.filter((i) => i.group === "GLOBAL").length,
       CUSTOM: items.filter((i) => i.group === "CUSTOM").length,
     };
@@ -314,8 +342,8 @@ export default function ScreenerPage() {
           </h1>
           <p className="mt-1 text-sm" style={{ color: "var(--app-text-muted)" }}>
             {isNl
-              ? "Vergelijk BEL20- en bekende wereldaandelen ten opzichte van hun 1-jaars hoogste koers en All-Time High."
-              : "Compare BEL20 and well-known global stocks against their 1-year high and All-Time High."}
+              ? "Vergelijk BEL20-, Europese en wereldaandelen ten opzichte van hun 1-jaars hoogste koers en All-Time High."
+              : "Compare BEL20, European, and global stocks against their 1-year high and All-Time High."}
           </p>
         </div>
 
@@ -329,6 +357,30 @@ export default function ScreenerPage() {
               })}
             </span>
           )}
+          <button
+            type="button"
+            onClick={openCompare}
+            className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition hover:opacity-85"
+            style={{
+              backgroundColor:
+                selectedForCompare.length >= 2
+                  ? "rgba(16, 185, 129, 0.14)"
+                  : "var(--app-surface)",
+              borderColor:
+                selectedForCompare.length >= 2
+                  ? "rgba(16, 185, 129, 0.45)"
+                  : "var(--app-border)",
+              color: "var(--app-text)",
+            }}
+          >
+            <GitCompareArrows className="h-3.5 w-3.5 text-emerald-500" />
+            {isNl ? "Vergelijk aandelen" : "Compare stocks"}
+            {selectedForCompare.length > 0 && (
+              <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                {selectedForCompare.length}
+              </span>
+            )}
+          </button>
           <button
             type="button"
             onClick={() => void loadScreener(true)}
@@ -459,6 +511,7 @@ export default function ScreenerPage() {
               [
                 { id: "ALL", label: isNl ? "Alles" : "All" },
                 { id: "BEL20", label: "BEL20" },
+                { id: "EUROPE", label: isNl ? "Europa" : "Europe" },
                 { id: "GLOBAL", label: isNl ? "Globaal" : "Global" },
                 { id: "CUSTOM", label: isNl ? "Eigen" : "My Stocks" },
               ] as const
@@ -559,6 +612,7 @@ export default function ScreenerPage() {
                     backgroundColor: "var(--app-bg)",
                   }}
                 >
+                  <th className="w-9 px-3 py-3" aria-label="Select" />
                   <th className="px-4 py-3">
                     <button
                       type="button"
@@ -568,6 +622,7 @@ export default function ScreenerPage() {
                       Ticker {renderSortIcon("symbol")}
                     </button>
                   </th>
+                  <th className="w-9 px-3 py-3" aria-label="Select" />
                   <th className="px-4 py-3">
                     <button
                       type="button"
@@ -636,7 +691,7 @@ export default function ScreenerPage() {
                 {filteredAndSorted.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={8}
+                      colSpan={9}
                       className="px-4 py-10 text-center text-sm"
                       style={{ color: "var(--app-text-muted)" }}
                     >
@@ -649,11 +704,63 @@ export default function ScreenerPage() {
                   filteredAndSorted.map((row) => (
                     <tr
                       key={row.symbol}
-                      className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
+                      onClick={() =>
+                        router.push(
+                          finappHref(`/screener/stock?symbol=${encodeURIComponent(row.symbol)}`),
+                        )
+                      }
+                      className="cursor-pointer transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
                       style={{ borderColor: "var(--app-border)" }}
                     >
+                      <td
+                        className="px-3 py-2.5"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedForCompare.includes(row.symbol)}
+                          disabled={
+                            !selectedForCompare.includes(row.symbol) &&
+                            selectedForCompare.length >= 5
+                          }
+                          onChange={() => toggleCompareSymbol(row.symbol)}
+                          aria-label={`Select ${row.symbol} for comparison`}
+                          className="h-4 w-4 cursor-pointer rounded accent-emerald-600"
+                        />
+                      </td>
                       <td className="px-4 py-2.5 font-mono text-xs font-semibold">
                         <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              void toggleWatchlist(row.symbol, row.company);
+                            }}
+                            disabled={togglingSymbol === row.symbol.toUpperCase()}
+                            title={
+                              isStarred(row.symbol)
+                                ? isNl
+                                  ? "Verwijderen uit volglijst"
+                                  : "Remove from watchlist"
+                                : isNl
+                                  ? "Toevoegen aan volglijst"
+                                  : "Add to watchlist"
+                            }
+                            aria-label={`Toggle ${row.symbol} in watchlist`}
+                            className="rounded p-0.5 transition hover:scale-110 disabled:opacity-50"
+                          >
+                            {togglingSymbol === row.symbol.toUpperCase() ? (
+                              <Loader2 className="h-4 w-4 animate-spin text-amber-400" />
+                            ) : (
+                              <Star
+                                className={`h-4 w-4 ${
+                                  isStarred(row.symbol)
+                                    ? "fill-amber-400 text-amber-400"
+                                    : "text-slate-400 hover:text-amber-400"
+                                }`}
+                              />
+                            )}
+                          </button>
                           <span style={{ color: "var(--app-text)" }}>{row.symbol}</span>
                           <span
                             className={`rounded border px-1.5 py-0.5 text-[10px] font-sans font-medium ${getGroupBadgeClass(row.group)}`}
@@ -701,7 +808,10 @@ export default function ScreenerPage() {
                         {row.isCustom && (
                           <button
                             type="button"
-                            onClick={() => void handleRemoveStock(row.symbol)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              void handleRemoveStock(row.symbol);
+                            }}
                             disabled={removingSymbol === row.symbol}
                             title={isNl ? "Verwijderen" : "Remove"}
                             className="rounded p-1 text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-500 disabled:opacity-40"

@@ -8,19 +8,22 @@ import { useApp } from "@/features/finapp/components/AppProvider";
 import type { TobCalculatorResponse } from "@product/contracts";
 import { formatEur } from "@product/contracts";
 
-const GLOSSARY: Array<{ term: string; nl: string; en: string }> = [
+const GLOSSARY: Array<{ term: string; termEn?: string; nl: string; en: string }> = [
   {
     term: "Meerwaardebelasting (2026)",
+    termEn: "Capital Gains Tax (2026)",
     nl: "10% belasting op gerealiseerde meerwaarden boven €10.000 vrijstelling per persoon per jaar.",
     en: "10% Belgian capital gains tax on realized gains above the €10,000/person annual exemption.",
   },
   {
     term: "Fotomoment (31/12/2025)",
+    termEn: "Snapshot Date (31/12/2025)",
     nl: "Standaard referentiewaarde voor effecten aangekocht vóór 2026.",
     en: "Default reference valuation on 31/12/2025 for holdings acquired before 2026.",
   },
   {
     term: "Historische aankoopprijs (2026–2030)",
+    termEn: "Historical Purchase Cost (2026–2030)",
     nl: "Tijdelijke uitzondering: als je historische aankoopprijs hoger ligt dan 31/12/2025, vermindert dit de belastbare winst (zonder aftrekbaar verlies te creëren).",
     en: "Temporary 2026–2030 rule: higher historical cost reduces taxable gain without creating a deductible loss.",
   },
@@ -31,26 +34,31 @@ const GLOSSARY: Array<{ term: string; nl: string; en: string }> = [
   },
   {
     term: "Overdraagbare vrijstelling",
+    termEn: "Carry-Forward Exemption",
     nl: "Onbenut deel van de eerste €1.000 vrijstelling per jaar, op te sparen tot max. €5.000 over 5 jaar (totaal €15.000).",
     en: "Unused portion of the first €1,000 annual exemption, carried forward up to €5,000 over 5 years.",
   },
   {
     term: "TOB (Beurstaks)",
+    termEn: "TOB (Stock Exchange Tax)",
     nl: "Taks op beursverrichtingen: 0,12% (max €1.300), 0,35% (max €1.600) of 1,32% (max €4.000).",
     en: "Belgian stock exchange tax: 0.12% (cap €1,300), 0.35% (cap €1,600), or 1.32% (cap €4,000).",
   },
   {
     term: "Roerende Voorheffing (RV)",
+    termEn: "Belgian Withholding Tax (RV)",
     nl: "30% Belgische belasting op dividenden en interesten.",
     en: "30% Belgian withholding tax on dividends and interest.",
   },
   {
     term: "Dividendvrijstelling (€833)",
+    termEn: "Dividend Exemption (€833)",
     nl: "Vrijstelling op eerste €833/persoon aan dividenden uit individuele aandelen (max. €249,90 via code 1437/2437; ETF's uitgesloten).",
     en: "Exemption on first €833/person of individual stock dividends (max €249.90 via code 1437/2437; ETFs excluded).",
   },
   {
     term: "Reynderstaks",
+    termEn: "Reynders Tax",
     nl: "30% belasting op de obligatiecomponent (TIS) bij verkoop van fondsen/ETF's met meer dan 10% vastrentende waarden.",
     en: "30% tax on the bond component upon selling funds/ETFs holding >10% fixed income.",
   },
@@ -147,6 +155,7 @@ export default function LerenPage() {
     return GLOSSARY.filter(
       (g) =>
         g.term.toLowerCase().includes(q) ||
+        (g.termEn && g.termEn.toLowerCase().includes(q)) ||
         g.nl.toLowerCase().includes(q) ||
         g.en.toLowerCase().includes(q)
     );
@@ -416,7 +425,7 @@ export default function LerenPage() {
                 className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-[var(--app-border)] dark:bg-[var(--app-surface)]"
               >
                 <div className="text-xs font-semibold text-slate-900 dark:text-white">
-                  {g.term}
+                  {isNl ? g.term : (g.termEn ?? g.term)}
                 </div>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   {isNl ? g.nl : g.en}

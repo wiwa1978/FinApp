@@ -9,11 +9,14 @@ const PortfolioPage = dynamic(() => import("@/features/finapp/pages/PortfolioPag
 const ImportPage = dynamic(() => import("@/features/finapp/pages/ImportPage"));
 const BelastingenPage = dynamic(() => import("@/features/finapp/pages/BelastingenPage"));
 const SimulerenPage = dynamic(() => import("@/features/finapp/pages/SimulerenPage"));
-const OptimizerPage = dynamic(() => import("@/features/finapp/pages/OptimizerPage"));
 const AnalysePage = dynamic(() => import("@/features/finapp/pages/AnalysePage"));
 const DividendPage = dynamic(() => import("@/features/finapp/pages/DividendPage"));
 const MarktenPage = dynamic(() => import("@/features/finapp/pages/MarktenPage"));
 const ScreenerPage = dynamic(() => import("@/features/finapp/pages/ScreenerPage"));
+const EtfScreenerPage = dynamic(() => import("@/features/finapp/pages/EtfScreenerPage"));
+const EtfDiversityPage = dynamic(() => import("@/features/finapp/pages/EtfDiversityPage"));
+const ScreenerComparePage = dynamic(() => import("@/features/finapp/pages/ScreenerComparePage"));
+const StockDetailPage = dynamic(() => import("@/features/finapp/pages/StockDetailPage"));
 const VolglijstPage = dynamic(() => import("@/features/finapp/pages/VolglijstPage"));
 const LerenPage = dynamic(() => import("@/features/finapp/pages/LerenPage"));
 const SettingsPage = dynamic(() => import("@/features/finapp/pages/SettingsPage"));
@@ -40,11 +43,14 @@ export const productRouteContributions: readonly PlatformWebContribution[] = [
       { id: "finapp-import", path: "/extensions/import", render: () => wrap(ImportPage) },
       { id: "finapp-belastingen", path: "/extensions/belastingen", render: () => wrap(BelastingenPage) },
       { id: "finapp-simuleren", path: "/extensions/simuleren", render: () => wrap(SimulerenPage) },
-      { id: "finapp-optimizer", path: "/extensions/optimizer", render: () => wrap(OptimizerPage) },
       { id: "finapp-analyse", path: "/extensions/analyse", render: () => wrap(AnalysePage) },
       { id: "finapp-dividend", path: "/extensions/dividend", render: () => wrap(DividendPage) },
       { id: "finapp-markten", path: "/extensions/markten", render: () => wrap(MarktenPage) },
       { id: "finapp-screener", path: "/extensions/screener", render: () => wrap(ScreenerPage) },
+      { id: "finapp-etf-screener", path: "/extensions/etf-screener", render: () => wrap(EtfScreenerPage) },
+      { id: "finapp-etf-diversity", path: "/extensions/etf-screener/diversity", render: () => wrap(EtfDiversityPage) },
+      { id: "finapp-screener-compare", path: "/extensions/screener/compare", render: () => wrap(ScreenerComparePage) },
+      { id: "finapp-screener-stock", path: "/extensions/screener/stock", render: () => wrap(StockDetailPage) },
       { id: "finapp-volglijst", path: "/extensions/volglijst", render: () => wrap(VolglijstPage) },
       { id: "finapp-leren", path: "/extensions/leren", render: () => wrap(LerenPage) },
       { id: "finapp-settings", path: "/extensions/settings", render: () => wrap(SettingsPage) },

@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { PlatformDb } from "@platform/platform-db";
 import {
   accounts,
+  appPreferences,
   instrumentMetadataCache,
   instruments,
   priceHistoryCache,
@@ -402,4 +403,66 @@ export async function deleteWatchlistItem(db: PlatformDb, userId: string, id: st
   if (!existing) return false;
   await db.delete(watchlistItems).where(and(eq(watchlistItems.id, id), eq(watchlistItems.userId, userId)));
   return true;
+}
+
+const WATCHLIST_GROUPS_KEY = "watchlist_groups";
+
+export const watchlistGroupSchema = z.object({
+  id: z.string().trim().min(1).max(64),
+  name: z.string().trim().min(1).max(60),
+  itemIds: z.array(z.string().trim().min(1)).default([]),
+});
+
+export type WatchlistGroupRecord = z.infer<typeof watchlistGroupSchema>;
+
+export async function getWatchlistGroups(
+  db: PlatformDb,
+  userId: string,
+): Promise<WatchlistGroupRecord[]> {
+  const [row] = await db
+    .select()
+    .from(appPreferences)
+    .where(and(eq(appPreferences.userId, userId), eq(appPreferences.key, WATCHLIST_GROUPS_KEY)))
+    .limit(1);
+
+  if (!row) return [];
+  try {
+    const parsed = JSON.parse(row.valueJson) as unknown;
+    const validated = z.array(watchlistGroupSchema).safeParse(parsed);
+    return validated.success ? validated.data : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveWatchlistGroups(
+  db: PlatformDb,
+  userId: string,
+  groups: WatchlistGroupRecord[],
+): Promise<WatchlistGroupRecord[]> {
+  const validated = z.array(watchlistGroupSchema).parse(groups);
+  const now = new Date().toISOString();
+  const valueJson = JSON.stringify(validated);
+
+  const [existing] = await db
+    .select()
+    .from(appPreferences)
+    .where(and(eq(appPreferences.userId, userId), eq(appPreferences.key, WATCHLIST_GROUPS_KEY)))
+    .limit(1);
+
+  if (existing) {
+    await db
+      .update(appPreferences)
+      .set({ valueJson, updatedAt: now })
+      .where(eq(appPreferences.id, existing.id));
+  } else {
+    await db.insert(appPreferences).values({
+      id: crypto.randomUUID(),
+      userId,
+      key: WATCHLIST_GROUPS_KEY,
+      valueJson,
+      updatedAt: now,
+    });
+  }
+  return validated;
 }

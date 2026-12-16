@@ -10,6 +10,8 @@ import React, {
   useMemo,
   useState,
 } from "react";
+import { useLocale } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import type {
   AccountRecord,
   TaxProfileRecord,
@@ -73,6 +75,11 @@ function getDefaultTaxYear(): number {
 }
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const nextIntlLocale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const activeLocale: Locale = nextIntlLocale === "en" ? "en" : "nl";
+
   const [preferences, setPreferences] = useState<AppPreferences>(
     () => cachedBootstrap?.preferences ?? DEFAULT_APP_PREFERENCES
   );
@@ -127,8 +134,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Theme and color palette are managed by the boilerplate ThemeProvider.
   useEffect(() => {
     if (typeof document === "undefined") return;
-    document.documentElement.lang = preferences.language;
-  }, [preferences.language]);
+    document.documentElement.lang = activeLocale;
+  }, [activeLocale]);
 
   const updatePreferences = useCallback(async (patch: AppPreferencesPatch) => {
     setPreferences((prev) => ({
@@ -160,8 +167,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setLocale = useCallback(
     (next: Locale) => {
       void updatePreferences({ language: next });
+      if (next !== activeLocale) {
+        router.replace(pathname, { locale: next });
+      }
     },
-    [updatePreferences]
+    [updatePreferences, activeLocale, router, pathname]
   );
 
   const setTheme = useCallback(
@@ -257,12 +267,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const messages = useMemo(
-    () => getMessages(preferences.language),
-    [preferences.language]
+    () => getMessages(activeLocale),
+    [activeLocale]
   );
 
   const value: AppContextValue = {
-    locale: preferences.language,
+    locale: activeLocale,
     setLocale,
     theme: preferences.theme,
     resolvedTheme,

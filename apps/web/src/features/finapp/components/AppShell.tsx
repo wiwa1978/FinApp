@@ -193,6 +193,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const discoverNav = [
     { href: "/markten", label: messages.shell.navMarkets, icon: Globe, match: ["/markten"] },
     { href: "/screener", label: messages.shell.navScreener, icon: BarChart3, match: ["/screener"] },
+    { href: "/etf-screener", label: messages.shell.navEtfScreener, icon: BarChart3, match: ["/etf-screener"] },
     { href: "/volglijst", label: messages.shell.navWatchlist, icon: Star, match: ["/volglijst"] },
     { href: "/leren", label: messages.shell.navLearn, icon: BookOpen, match: ["/leren"] },
   ];

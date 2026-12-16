@@ -204,6 +204,7 @@ export const enMessages = {
     navTaxes: "Taxes",
     navMarkets: "Markets",
     navScreener: "Stock screener",
+    navEtfScreener: "ETF screener",
     navWatchlist: "Watchlist",
     navLearn: "Learn",
     navImport: "Import",

@@ -1,6 +1,6 @@
 import { inArray } from "drizzle-orm";
 import { Hono } from "hono";
-import { ZodError } from "zod";
+import { z, ZodError } from "zod";
 import type { PlatformDb } from "@platform/platform-db";
 import type { AppEnv } from "../../context";
 import { dividends, instruments, transactions } from "@product/db";
@@ -38,6 +38,9 @@ import {
   createWatchlistSchema,
   deleteWatchlistItem,
   enrichWatchlistItems,
+  getWatchlistGroups,
+  saveWatchlistGroups,
+  watchlistGroupSchema,
 } from "../services/watchlist";
 
 export function createDividendsWatchlistBackupRouter(db: PlatformDb) {
@@ -305,6 +308,29 @@ export function createDividendsWatchlistBackupRouter(db: PlatformDb) {
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Failed to delete watchlist item";
+      return c.json({ error: message }, 500);
+    }
+  });
+
+  app.get("/watchlist/groups", async (c) => {
+    const userId = c.get("authUser")!.id;
+    const groups = await getWatchlistGroups(db, userId);
+    return c.json({ groups });
+  });
+
+  app.put("/watchlist/groups", async (c) => {
+    try {
+      const userId = c.get("authUser")!.id;
+      const body = (await c.req.json()) as { groups?: unknown };
+      const parsed = z.array(watchlistGroupSchema).safeParse(body?.groups ?? []);
+      if (!parsed.success) {
+        return c.json({ error: "Invalid watchlist groups" }, 400);
+      }
+      const groups = await saveWatchlistGroups(db, userId, parsed.data);
+      return c.json({ groups });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to save watchlist groups";
       return c.json({ error: message }, 500);
     }
   });
