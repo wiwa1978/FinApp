@@ -99,7 +99,7 @@ jobs:
             curl --fail-with-body -sS -X PATCH "${BASE_URL}/api/v1/applications/${APP_UUID}" \
               -H "Authorization: Bearer ${COOLIFY_API_TOKEN}" \
               -H "Content-Type: application/json" \
-              -d "$(jq -cn --arg repository "${GITHUB_REPOSITORY}" --arg branch "${TARGET_BRANCH}" --arg sha "${TARGET_SHA}" '{git_repository: ("git@github.com:" + $repository + ".git"), git_branch: $branch, git_commit_sha: $sha}')"
+              -d "$(jq -cn --arg branch "${TARGET_BRANCH}" --arg sha "${TARGET_SHA}" '{git_branch: $branch, git_commit_sha: $sha}')"
             echo
           fi
           result="$(curl --fail-with-body -sS -X POST "${COOLIFY_WEBHOOK_URL}" \
