@@ -26,6 +26,9 @@ COPY packages/frontend-shared/package.json packages/frontend-shared/package.json
 COPY packages/module-contracts/package.json packages/module-contracts/package.json
 COPY packages/payments-core/package.json packages/payments-core/package.json
 COPY packages/platform-db/package.json packages/platform-db/package.json
+COPY packages/product-contracts/package.json packages/product-contracts/package.json
+COPY packages/product-core/package.json packages/product-core/package.json
+COPY packages/product-db/package.json packages/product-db/package.json
 
 FROM dependency-manifests AS production-dependencies
 
@@ -52,6 +55,12 @@ COPY --chown=node:node packages/payments-core/package.json ./packages/payments-c
 COPY --chown=node:node packages/payments-core/src ./packages/payments-core/src
 COPY --chown=node:node packages/platform-db/package.json ./packages/platform-db/package.json
 COPY --chown=node:node packages/platform-db/src ./packages/platform-db/src
+COPY --chown=node:node packages/product-contracts/package.json ./packages/product-contracts/package.json
+COPY --chown=node:node packages/product-contracts/src ./packages/product-contracts/src
+COPY --chown=node:node packages/product-core/package.json ./packages/product-core/package.json
+COPY --chown=node:node packages/product-core/src ./packages/product-core/src
+COPY --chown=node:node packages/product-db/package.json ./packages/product-db/package.json
+COPY --chown=node:node packages/product-db/src ./packages/product-db/src
 
 ARG APP_VERSION=dev
 ARG GIT_SHA=local

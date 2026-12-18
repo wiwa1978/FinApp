@@ -27,6 +27,9 @@ COPY packages/frontend-shared/package.json packages/frontend-shared/package.json
 COPY packages/module-contracts/package.json packages/module-contracts/package.json
 COPY packages/payments-core/package.json packages/payments-core/package.json
 COPY packages/platform-db/package.json packages/platform-db/package.json
+COPY packages/product-contracts/package.json packages/product-contracts/package.json
+COPY packages/product-core/package.json packages/product-core/package.json
+COPY packages/product-db/package.json packages/product-db/package.json
 
 RUN --mount=type=cache,id=bun-install-cache,target=/root/.bun/install/cache,sharing=locked bun install --frozen-lockfile --filter @apps/web --filter @apps/admin --linker=hoisted
 
@@ -40,6 +43,8 @@ COPY packages/auth-shared ./packages/auth-shared
 COPY packages/contracts ./packages/contracts
 COPY packages/frontend-shared ./packages/frontend-shared
 COPY packages/module-contracts ./packages/module-contracts
+COPY packages/product-contracts ./packages/product-contracts
+COPY packages/product-core ./packages/product-core
 COPY apps/web ./apps/web
 
 RUN bun run --cwd apps/web build
