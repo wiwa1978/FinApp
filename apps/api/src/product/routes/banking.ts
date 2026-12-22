@@ -238,14 +238,15 @@ export function createBankingRouter(db: PlatformDb) {
     const userId = c.get("authUser")!.id;
     const code = c.req.query("code");
     const state = c.req.query("state");
+    const appOrigin = (process.env.APP_URL || "http://localhost:3100").replace(/\/+$/, "");
     if (!code || !state) {
-      return c.redirect("/extensions/bank/home?bank_error=missing_code");
+      return c.redirect(`${appOrigin}/extensions/bank/home?bank_error=missing_code`);
     }
     try {
       await completeEnableBankingCallback(db, userId, { code, state });
-      return c.redirect("/extensions/bank/home?bank_connected=1");
+      return c.redirect(`${appOrigin}/extensions/bank/home?bank_connected=1`);
     } catch {
-      return c.redirect("/extensions/bank/home?bank_error=auth_failed");
+      return c.redirect(`${appOrigin}/extensions/bank/home?bank_error=auth_failed`);
     }
   });
 

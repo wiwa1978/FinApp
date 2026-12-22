@@ -2,6 +2,10 @@
 
 import React, { useMemo, useState } from "react";
 import { formatEur } from "@product/contracts";
+import {
+  CalculatorExplainLayout,
+  type CalculatorExplanation,
+} from "./CalculatorExplainPane";
 
 export function DividendCalculator({ isNl }: { isNl: boolean }) {
   const [grossDividend, setGrossDividend] = useState("1000");
@@ -41,8 +45,56 @@ export function DividendCalculator({ isNl }: { isNl: boolean }) {
   const inputCls =
     "w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm tabular-nums dark:border-[var(--app-border)] dark:bg-[var(--app-surface-alt)]";
 
+  const explanation: CalculatorExplanation = {
+    summary: isNl
+      ? `Van ${formatEur(result.gross)} bruto dividend hou je netto ${formatEur(result.netReceived)} over (${result.effectiveRatePct.toFixed(1)}% belastingdruk), en ${formatEur(result.finalNetAfterReclaim)} na recuperatie via de aangifte.`
+      : `Out of ${formatEur(result.gross)} gross dividend you keep ${formatEur(result.netReceived)} net (${result.effectiveRatePct.toFixed(1)}% tax drag), rising to ${formatEur(result.finalNetAfterReclaim)} after tax-return recovery.`,
+    inputs: [
+      {
+        label: isNl ? "Bruto dividend" : "Gross dividend",
+        value: formatEur(result.gross),
+      },
+      {
+        label: isNl ? "Buitenlandse bronbelasting" : "Foreign withholding",
+        value: `${Number(foreignRatePct) || 0}%`,
+        detail: isNl
+          ? `Wordt eerst afgehouden: −${formatEur(result.foreignTax)}`
+          : `Deducted first: −${formatEur(result.foreignTax)}`,
+      },
+      {
+        label: isNl ? "Belgische RV" : "Belgian RV",
+        value: `${Number(belgianRvPct) || 0}%`,
+        detail: isNl
+          ? `Toegepast op het netto-grensoverschrijdend bedrag (${formatEur(result.gross - result.foreignTax)})`
+          : `Applied to post-foreign amount (${formatEur(result.gross - result.foreignTax)})`,
+      },
+    ],
+    calculations: [
+      {
+        label: isNl ? "Netto ontvangen op rekening" : "Net received",
+        value: formatEur(result.netReceived),
+        detail: `${formatEur(result.gross)} − ${formatEur(result.foreignTax)} − ${formatEur(result.belgianRv)}`,
+      },
+      {
+        label: isNl ? "Recupereerbare RV" : "Reclaimable RV",
+        value: `+${formatEur(result.reclaimableRv)}`,
+        detail: isNl
+          ? `Resterende vrijstellingskorf: ${formatEur(Math.max(0, 833 - (Number(priorClaimed) || 0)))} van €833`
+          : `Remaining exemption cap: ${formatEur(Math.max(0, 833 - (Number(priorClaimed) || 0)))} of €833`,
+      },
+      {
+        label: isNl ? "Eindresultaat na aangifte" : "Final net after recovery",
+        value: formatEur(result.finalNetAfterReclaim),
+      },
+    ],
+    note: isNl
+      ? "In België kan je jaarlijks op de eerste €833 aan dividenden de ingehouden RV terugvorderen via je personenbelasting."
+      : "In Belgium you can reclaim withheld RV on the first €833 of eligible dividends per year via your personal tax return.",
+  };
+
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <CalculatorExplainLayout isNl={isNl} explanation={explanation}>
+      <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-[var(--app-border)] dark:bg-[var(--app-surface)]">
         <h3 className="text-sm font-semibold">
           {isNl
@@ -143,6 +195,7 @@ export function DividendCalculator({ isNl }: { isNl: boolean }) {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </CalculatorExplainLayout>
   );
 }

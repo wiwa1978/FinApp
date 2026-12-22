@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Outfit } from "next/font/google";
+import { JetBrains_Mono, Outfit } from "next/font/google";
 import Script from "next/script";
 import { headers } from "next/headers";
 import { serializePublicRuntimeConfig } from "@platform/frontend-shared/runtime-config";
@@ -9,6 +9,11 @@ import "./globals.css";
 
 const outfit = Outfit({
   variable: "--font-outfit",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -30,7 +35,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Script id="public-runtime-config" strategy="beforeInteractive" nonce={nonce}
           dangerouslySetInnerHTML={{ __html: serializePublicRuntimeConfig(publicConfig) }} />
       </head>
-      <body className={`${outfit.className} antialiased`}>
+      <body className={`${outfit.className} ${jetbrainsMono.variable} antialiased`}>
         {children}
       </body>
     </html>

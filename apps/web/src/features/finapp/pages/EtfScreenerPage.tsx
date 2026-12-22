@@ -118,10 +118,15 @@ function getCategoryBadge(cat: EtfScreenerCategory, isNl: boolean): {
         label: isNl ? "Thema" : "Thematic",
         cls: "bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/20",
       };
-    case "BONDS_COMMODITIES":
+    case "BONDS":
       return {
-        label: isNl ? "Oblig./Goud" : "Bonds/Gold",
-        cls: "bg-slate-500/12 text-slate-700 dark:text-slate-300 border-slate-500/20",
+        label: isNl ? "Obligaties" : "Bonds",
+        cls: "bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/20",
+      };
+    case "COMMODITIES":
+      return {
+        label: isNl ? "Grondstoffen" : "Commodities",
+        cls: "bg-yellow-500/12 text-yellow-700 dark:text-yellow-300 border-yellow-500/20",
       };
     case "CUSTOM":
       return {
@@ -349,7 +354,8 @@ export default function EtfScreenerPage() {
       EUROPE: items.filter((i) => i.category === "EUROPE").length,
       EM: items.filter((i) => i.category === "EM").length,
       THEMATIC: items.filter((i) => i.category === "THEMATIC").length,
-      BONDS_COMMODITIES: items.filter((i) => i.category === "BONDS_COMMODITIES").length,
+      BONDS: items.filter((i) => i.category === "BONDS").length,
+      COMMODITIES: items.filter((i) => i.category === "COMMODITIES").length,
       CUSTOM: items.filter((i) => i.category === "CUSTOM").length,
     }),
     [items],
@@ -567,7 +573,8 @@ export default function EtfScreenerPage() {
                 { id: "EUROPE", label: isNl ? "Europa" : "Europe" },
                 { id: "EM", label: "EM" },
                 { id: "THEMATIC", label: isNl ? "Thema" : "Thematic" },
-                { id: "BONDS_COMMODITIES", label: isNl ? "Oblig./Goud" : "Bonds/Gold" },
+                { id: "BONDS", label: isNl ? "Obligaties" : "Bonds" },
+                { id: "COMMODITIES", label: isNl ? "Grondstoffen" : "Commodities" },
                 { id: "CUSTOM", label: isNl ? "Eigen" : "My ETFs" },
               ] as const
             ).map((tab) => {

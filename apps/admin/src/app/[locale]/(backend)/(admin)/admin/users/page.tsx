@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { generateRandomString } from "better-auth/crypto";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "@platform/frontend-shared/toast";
 
 import { UserStatsCard } from "@/components/layout/backend/admin/users/user-stats-card";
@@ -11,6 +11,7 @@ import { UsersTable, User } from "@/components/layout/backend/admin/users/users-
 import { Container } from "@/components/ui/container";
 import { authConfig } from "@/config/auth";
 import { useRouter } from "@/i18n/navigation";
+import { getMainAppDashboardUrl } from "@/lib/main-app-url";
 import {
   getAdminUserStats,
   getUsers,
@@ -33,6 +34,7 @@ export default function AdminUsersPage() {
   const t = useTranslations("admin.users");
   const tSuccess = useTranslations("admin.success");
   const tErrors = useTranslations("admin.errors");
+  const locale = useLocale();
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -110,6 +112,11 @@ export default function AdminUsersPage() {
     },
     onSuccess: () => {
       toast.success(tSuccess("impersonating"));
+      const mainAppUrl = getMainAppDashboardUrl(locale);
+      if (mainAppUrl) {
+        window.location.assign(mainAppUrl);
+        return;
+      }
       router.push("/admin/overview");
       router.refresh();
     },

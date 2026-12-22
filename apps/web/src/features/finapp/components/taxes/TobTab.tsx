@@ -67,7 +67,7 @@ export function TobTab() {
           </p>
           <div className="mt-5">
             <Link
-              href="/extensions/settings"
+              href="/extensions/settings#rekeningen"
               className="inline-flex items-center rounded-lg bg-[#4169e1] px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-500"
             >
               {isNl ? "Soort rekening instellen" : "Configure account type"}

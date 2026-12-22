@@ -73,34 +73,47 @@ export function FinappTopbarControls() {
 
   return (
     <>
-      <div className="flex min-w-0 flex-1 items-center justify-between gap-2 sm:gap-3">
-        {/* Search Trigger */}
-        <button
-          type="button"
-          onClick={() => setSearchOpen(true)}
-          className="relative hidden w-full max-w-xs items-center rounded-full border py-1.5 pl-9 pr-14 text-left text-xs transition sm:flex lg:max-w-sm"
-          style={{
-            backgroundColor: "var(--app-surface-alt)",
-            borderColor: "var(--app-border)",
-            color: "var(--app-text-muted)",
-          }}
-        >
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />
-          <span className="truncate">{messages.shell.searchPlaceholder}</span>
-          <kbd
-            className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full border px-2 py-0.5 text-[10px] font-medium"
+      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+        <div className="flex min-w-0 flex-1 justify-center">
+          {/* Search Trigger */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            className="relative hidden w-full max-w-xs items-center rounded-full border py-1.5 pl-9 pr-14 text-left text-xs transition sm:flex lg:max-w-sm"
             style={{
-              backgroundColor: "var(--app-surface)",
+              backgroundColor: "var(--app-surface-alt)",
               borderColor: "var(--app-border)",
               color: "var(--app-text-muted)",
             }}
           >
-            ⌘K
-          </kbd>
-        </button>
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />
+            <span className="truncate">{messages.shell.searchPlaceholder}</span>
+            <kbd
+              className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full border px-2 py-0.5 text-[10px] font-medium"
+              style={{
+                backgroundColor: "var(--app-surface)",
+                borderColor: "var(--app-border)",
+                color: "var(--app-text-muted)",
+              }}
+            >
+              ⌘K
+            </kbd>
+          </button>
+
+          {/* Mobile Search Trigger */}
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label={messages.shell.searchPlaceholder}
+            title={messages.shell.searchPlaceholder}
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 sm:hidden dark:text-slate-400 dark:hover:bg-[var(--app-surface-elevated)] dark:hover:text-slate-200"
+          >
+            <Search className="h-4 w-4" />
+          </button>
+        </div>
 
         {/* Right Controls: Language, Privacy Eye, + Add */}
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {/* NL / EN Language Switcher */}
           <div
             role="group"
@@ -110,7 +123,7 @@ export function FinappTopbarControls() {
             <button
               type="button"
               onClick={() => setLocale("nl")}
-              className={`rounded-md px-2 py-1 transition ${
+              className={`rounded-md px-1.5 py-1 transition sm:px-2 ${
                 locale === "nl"
                   ? "bg-white text-slate-900 shadow-xs dark:bg-[var(--app-surface-elevated)] dark:text-white"
                   : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
@@ -121,7 +134,7 @@ export function FinappTopbarControls() {
             <button
               type="button"
               onClick={() => setLocale("en")}
-              className={`rounded-md px-2 py-1 transition ${
+              className={`rounded-md px-1.5 py-1 transition sm:px-2 ${
                 locale === "en"
                   ? "bg-white text-slate-900 shadow-xs dark:bg-[var(--app-surface-elevated)] dark:text-white"
                   : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
@@ -156,15 +169,15 @@ export function FinappTopbarControls() {
             <button
               type="button"
               onClick={() => setAddMenuOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-sm transition hover:opacity-90"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold shadow-sm transition hover:opacity-90 sm:gap-1.5 sm:px-3.5"
               style={{
                 backgroundColor: "var(--app-accent)",
                 color: "#0b110d",
               }}
             >
-              <Plus className="h-3.5 w-3.5" />
-              <span>{messages.shell.addButton}</span>
-              <ChevronDown className="h-3.5 w-3.5 opacity-80" />
+              <Plus className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden min-[380px]:inline">{messages.shell.addButton}</span>
+              <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-80" />
             </button>
 
             {addMenuOpen && (

@@ -8,13 +8,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className="flex min-h-screen flex-col transition-colors duration-150"
+      className="flex min-h-[calc(100svh-5rem)] flex-col transition-colors duration-150"
       style={{ backgroundColor: "var(--app-bg)", color: "var(--app-text)" }}
     >
       {/* Page Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-8">
+      <div className="mx-auto w-full max-w-[100rem] flex-1 px-0 py-2 sm:px-2 sm:py-4 2xl:max-w-[112rem]">
         {children}
-      </main>
+      </div>
 
       <footer
         className="border-t py-3.5 text-center text-[11px]"

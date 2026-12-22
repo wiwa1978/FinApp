@@ -48,7 +48,7 @@ export function Navbar() {
           : "bg-transparent"
       )}
     >
-      <Container className={cn("rounded-2xl border border-transparent transition-all duration-300", isScrolled && "border-foreground/8 bg-background/88 shadow-[0_12px_40px_-28px_rgba(30,25,20,0.55)] backdrop-blur-xl")}>
+      <Container className={cn("rounded-2xl border border-transparent transition-all duration-300", isScrolled && "border-border/80 bg-background/88 shadow-[0_12px_40px_-28px_rgba(11,18,16,0.35)] backdrop-blur-xl")}>
         <nav className="flex h-14 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center">

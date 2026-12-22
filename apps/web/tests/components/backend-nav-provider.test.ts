@@ -166,7 +166,11 @@ describe("dashboard nav provider", () => {
     });
 
     expect(navItems).toEqual(expect.arrayContaining([expect.objectContaining({ url: "/dashboard" })]));
-    expect(userDropdownNavItems).toEqual([expect.objectContaining({ url: "/settings" }), expect.objectContaining({ url: "/billing" })]);
+    expect(userDropdownNavItems).toEqual([
+      expect.objectContaining({ url: "/settings" }),
+      expect.objectContaining({ url: "/extensions/settings" }),
+      expect.objectContaining({ url: "/billing" }),
+    ]);
     act(() => renderer.unmount());
   });
 });

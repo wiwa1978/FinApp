@@ -1,10 +1,15 @@
 "use client"
 
 import * as React from "react"
-import { Calculator, Coins, Home, Landmark, TrendingUp } from "lucide-react"
+import { Calculator, Coins, Flame, Home, Landmark, PieChart, TrendingUp } from "lucide-react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import type { ApplicationConfig } from "@platform/contracts"
-import { getBackendNavItems, getUserDropdownNavItems } from "@/config/backend-navbar-dashboard"
+import {
+  getBackendNavItems,
+  getLockedBackendNavItems,
+  getUserDropdownNavItems,
+  type LockedNavDashboardItem,
+} from "@/config/backend-navbar-dashboard"
 import { MARKETPLACE_PLUGINS, type CalculatorPluginId } from "@/config/marketplace-plugins"
 import { getMyApplicationConfig } from "@/lib/api/me"
 import { webQueryKeys } from "@/lib/query/keys"
@@ -21,6 +26,7 @@ export interface DashboardNavItem {
 interface DashboardNavContextValue {
   navItems: DashboardNavItem[]
   allNavItems: DashboardNavItem[]
+  lockedNavItems: LockedNavDashboardItem[]
   hiddenNavUrls: string[]
   toggleNavUrl: (url: string) => void
   toggleNavGroup: (groupKey: string) => void
@@ -103,6 +109,8 @@ const PLUGIN_ICON_MAP = {
   Landmark,
   Coins,
   TrendingUp,
+  Flame,
+  PieChart,
   Home,
 } as const
 
@@ -110,7 +118,9 @@ const PLUGIN_TITLE_KEY: Record<CalculatorPluginId, string> = {
   "calc-cgt": "finapp.nav.calcCgt",
   "calc-tob": "finapp.nav.calcTob",
   "calc-dividend": "finapp.nav.calcDividend",
+  "calc-compound": "finapp.nav.calcCompound",
   "calc-fire": "finapp.nav.calcFire",
+  "calc-allocation": "finapp.nav.calcAllocation",
   "calc-mortgage": "finapp.nav.calcMortgage",
 }
 
@@ -146,6 +156,10 @@ export function DashboardNavProvider({ children, initialApplicationConfig }: { c
 
   const allNavItems = React.useMemo(
     () => getBackendNavItems(applicationConfig),
+    [applicationConfig],
+  )
+  const lockedNavItems = React.useMemo(
+    () => getLockedBackendNavItems(applicationConfig),
     [applicationConfig],
   )
 
@@ -268,6 +282,7 @@ export function DashboardNavProvider({ children, initialApplicationConfig }: { c
     <DashboardNavContext.Provider value={{
       navItems,
       allNavItems,
+      lockedNavItems,
       hiddenNavUrls,
       toggleNavUrl,
       toggleNavGroup,

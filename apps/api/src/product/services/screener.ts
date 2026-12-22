@@ -149,11 +149,17 @@ export const CURATED_SCREENER_ETFS: readonly CuratedEtf[] = [
   { symbol: "IUIT.L", name: "iShares S&P 500 Info Tech", category: "THEMATIC" },
   { symbol: "SMH.DE", name: "VanEck Semiconductor UCITS", category: "THEMATIC" },
 
-  // Bonds / Dividend / Commodities
-  { symbol: "EUNA.DE", name: "iShares Core Global Agg Bond", category: "BONDS_COMMODITIES" },
-  { symbol: "IEAG.AS", name: "iShares Core Euro Govt Bond", category: "BONDS_COMMODITIES" },
-  { symbol: "VHYL.AS", name: "Vanguard FTSE All-World High Div", category: "BONDS_COMMODITIES" },
-  { symbol: "4GLD.DE", name: "Xetra-Gold ETC", category: "BONDS_COMMODITIES" },
+  // Bonds
+  { symbol: "EUNA.DE", name: "iShares Core Global Agg Bond", category: "BONDS" },
+  { symbol: "IEAG.AS", name: "iShares Core Euro Govt Bond", category: "BONDS" },
+  { symbol: "AGGH.L", name: "iShares Core Global Aggregate Bond EUR-H", category: "BONDS" },
+  { symbol: "VHYL.AS", name: "Vanguard FTSE All-World High Div", category: "WORLD" },
+
+  // Commodities
+  { symbol: "4GLD.DE", name: "Xetra-Gold ETC", category: "COMMODITIES" },
+  { symbol: "EGLN.L", name: "iShares Physical Gold ETC", category: "COMMODITIES" },
+  { symbol: "SSLN.L", name: "iShares Physical Silver ETC", category: "COMMODITIES" },
+  { symbol: "COMM.AS", name: "Invesco Bloomberg Commodity UCITS", category: "COMMODITIES" },
 ];
 
 const symbolCache = new Map<string, { expiresAt: number; data: SymbolMarketSnapshot }>();

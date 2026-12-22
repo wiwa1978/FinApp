@@ -499,12 +499,14 @@ export default function AnalysePage() {
         </div>
 
         <div className="mt-6 grid items-center gap-8 md:grid-cols-[240px_1fr]">
-          <AllocationDonut
-            rows={allocRows}
-            colors={ALLOCATION_PALETTE}
-            fmtEur={(n) => fmtEur(n)}
-            size={190}
-          />
+          <div className="flex justify-center md:justify-start">
+            <AllocationDonut
+              rows={allocRows}
+              colors={ALLOCATION_PALETTE}
+              fmtEur={(n) => fmtEur(n)}
+              size={190}
+            />
+          </div>
 
           <div className="space-y-3.5">
             {allocRows.length === 0 ? (

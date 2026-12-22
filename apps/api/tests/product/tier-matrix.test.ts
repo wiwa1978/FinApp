@@ -14,7 +14,7 @@ describe("admin tier matrix", () => {
         billingEnforced: true,
         tiers: {
           ...DEFAULT_TIER_MATRIX.tiers,
-          bronze: ["finapp.unknown.cap"],
+          pro: ["finapp.unknown.cap"],
         },
       }).success
     ).toBe(false);
@@ -54,9 +54,7 @@ describe("admin tier matrix", () => {
         billingEnforced: true,
         tiers: {
           free: ["not.a.valid.cap"],
-          bronze: [],
-          silver: [],
-          gold: [],
+          pro: [],
         },
       }),
     });

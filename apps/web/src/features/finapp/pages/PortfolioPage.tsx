@@ -230,7 +230,7 @@ export default function PortfolioPage() {
             <span>{isNl ? "Importeren" : "Import"}</span>
           </Link>
           <Link
-            href="/extensions/settings"
+            href="/extensions/settings#rekeningen"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-[var(--app-border)] dark:bg-[var(--app-surface)] dark:text-slate-200 dark:hover:bg-[var(--app-surface-elevated)]"
           >
             <Settings className="h-3.5 w-3.5" />

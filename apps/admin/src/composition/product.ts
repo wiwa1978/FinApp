@@ -5,6 +5,13 @@ export const productAdminContributions: readonly PlatformWebContribution[] = [
     id: "finapp-admin",
     navigation: [
       {
+        id: "finapp-admin-insights",
+        href: "/extensions/insights",
+        labelKey: "finapp.admin.insights",
+        iconKey: "activity",
+        order: 40,
+      },
+      {
         id: "finapp-admin-tiers",
         href: "/extensions/tiers",
         labelKey: "finapp.admin.tiers",
@@ -16,6 +23,7 @@ export const productAdminContributions: readonly PlatformWebContribution[] = [
       en: {
         finapp: {
           admin: {
+            insights: "Product Insights",
             tiers: "Plans & Capabilities",
           },
         },
@@ -23,6 +31,7 @@ export const productAdminContributions: readonly PlatformWebContribution[] = [
       nl: {
         finapp: {
           admin: {
+            insights: "Productinzichten",
             tiers: "Pakketten & Rechten",
           },
         },
@@ -30,6 +39,7 @@ export const productAdminContributions: readonly PlatformWebContribution[] = [
       fr: {
         finapp: {
           admin: {
+            insights: "Aperçu Produit",
             tiers: "Plans & Capacités",
           },
         },

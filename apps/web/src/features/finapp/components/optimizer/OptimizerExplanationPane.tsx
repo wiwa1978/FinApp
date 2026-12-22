@@ -61,13 +61,13 @@ export function OptimizerExplanationPane({
   ];
 
   const headerAndControls = (
-    <div className="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+    <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
       <div className="flex items-center gap-2 min-w-0">
-        <BookOpen className="h-4 w-4 shrink-0 text-sky-400" />
-        <h2 className="truncate text-sm font-semibold text-slate-100">
+        <BookOpen className="h-4 w-4 shrink-0 text-primary" />
+        <h2 className="truncate text-sm font-semibold text-foreground">
           {isNl ? "Live Cijferuitleg" : "Live Numbers Explained"}
         </h2>
-        <span className="hidden sm:inline-flex shrink-0 rounded-full border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[10px] font-medium text-sky-300">
+        <span className="hidden sm:inline-flex shrink-0 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
           {isNl ? "Actuele data" : "Live Data"}
         </span>
       </div>
@@ -75,7 +75,7 @@ export function OptimizerExplanationPane({
       <div className="flex items-center gap-1 shrink-0">
         {/* Position switcher: Right drawer vs Bottom */}
         <div
-          className="inline-flex rounded-md border border-slate-700 bg-slate-950 p-0.5"
+          className="inline-flex rounded-md border border-border bg-muted p-0.5"
           role="group"
           aria-label={isNl ? "Paneelpositie" : "Pane position"}
         >
@@ -86,8 +86,8 @@ export function OptimizerExplanationPane({
             aria-pressed={position === "right"}
             className={`rounded p-1 transition ${
               position === "right"
-                ? "bg-sky-500/20 text-sky-300"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-primary/20 text-primary"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <PanelRight className="h-3.5 w-3.5" />
@@ -238,7 +238,7 @@ export function OptimizerExplanationPane({
             ? "Uitleg van secties en scenario's"
             : "Sections and scenarios explanation"
         }
-        className="rounded-xl border border-slate-800 bg-slate-900/90 p-5 shadow-lg transition-all duration-200"
+        className="rounded-xl border border-border bg-card/95 p-5 text-card-foreground shadow-lg transition-all duration-200"
       >
         {headerAndControls}
         {bodyContent}
@@ -253,7 +253,7 @@ export function OptimizerExplanationPane({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className={`fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-[1px] transition-opacity duration-300 ${
+        className={`fixed inset-0 z-40 bg-background/60 backdrop-blur-[1px] transition-opacity duration-300 ${
           open
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -268,7 +268,7 @@ export function OptimizerExplanationPane({
             : "Sections and scenarios explanation"
         }
         aria-hidden={!open}
-        className={`fixed right-0 top-0 z-50 flex w-full max-w-[420px] flex-col border-l border-slate-800 bg-slate-900/95 p-5 shadow-2xl backdrop-blur-md transition-transform duration-300 ease-in-out ${
+        className={`fixed right-0 top-0 z-50 flex w-full max-w-[420px] flex-col border-l border-border bg-card/95 p-5 text-card-foreground shadow-2xl backdrop-blur-md transition-transform duration-300 ease-in-out ${
           collapsed ? "h-auto rounded-bl-xl border-b" : "h-full"
         } ${open ? "translate-x-0" : "translate-x-full pointer-events-none"}`}
       >

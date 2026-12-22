@@ -148,7 +148,7 @@ export function BackendTopbarNotifications() {
           <span className="sr-only">{t("title")}</span>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-96 p-0" align="end">
+      <PopoverContent className="w-96 max-w-[calc(100vw-1rem)] p-0" align="end">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <h3 className="font-semibold">{t("title")}</h3>
           {unreadCount > 0 && (

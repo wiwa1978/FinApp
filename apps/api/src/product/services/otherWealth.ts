@@ -7,6 +7,8 @@ import { otherWealth, taxpayers, type OtherWealthCategory } from "@product/db";
 export const otherWealthCategorySchema = z.enum([
   "PENSION_SAVINGS",
   "SAVINGS_ACCOUNT",
+  "BONDS",
+  "COMMODITIES",
   "REAL_ESTATE",
   "OTHER",
 ]);

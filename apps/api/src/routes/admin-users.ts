@@ -12,7 +12,7 @@ import {
 
 import type { PlatformServices } from "../bootstrap";
 import type { AppEnv } from "../context";
-import { createJsonResponseFromAuthResponse } from "../lib/auth-admin";
+import { createJsonResponseFromAuthResponse, mirrorAdminImpersonationCookieToPublic } from "../lib/auth-admin";
 import { fail, forbidden, notFound, parseQuery, validationError } from "../lib/http";
 import { buildRoleChangeAuditMetadata, checkSetRoleGovernance } from "../modules/admin/governance";
 import { getAuditRequestContext } from "../modules/audit/service";
@@ -242,6 +242,7 @@ export function registerAdminUserRoutes(
           targetId: (input) => input.userId,
         });
         if (auditFailure) return auditFailure;
+        mirrorAdminImpersonationCookieToPublic(jsonResponse);
       }
 
       return jsonResponse;

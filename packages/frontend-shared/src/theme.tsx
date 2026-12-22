@@ -15,6 +15,7 @@ interface ThemeProviderProps {
   enableSystem?: boolean;
   disableTransitionOnChange?: boolean;
   storageKey?: string;
+  defaultColorTheme?: ColorTheme;
 }
 
 interface ThemeContextValue {
@@ -102,10 +103,11 @@ export function ThemeProvider({
   enableSystem = true,
   disableTransitionOnChange = false,
   storageKey = "theme",
+  defaultColorTheme = "anthropic",
 }: ThemeProviderProps) {
   const [theme, setTheme] = useStoredPreference(storageKey, defaultTheme, isThemeMode);
   const [colorTheme, setColorTheme] = useStoredPreference(
-    `${storageKey}-palette`, "anthropic", isColorTheme,
+    `${storageKey}-palette`, defaultColorTheme, isColorTheme,
   );
   const systemTheme = React.useSyncExternalStore<ResolvedTheme>(
     subscribeToSystemTheme,

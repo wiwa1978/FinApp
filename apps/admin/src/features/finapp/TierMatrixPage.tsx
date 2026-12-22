@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Check, RotateCcw, Save, ShieldCheck } from "lucide-react";
 import { apiRequest } from "@/lib/api/client";
 
-type TierKey = "free" | "bronze" | "silver" | "gold";
+type TierKey = "free" | "pro";
 
 interface TierMatrixConfig {
   billingEnforced: boolean;
@@ -24,9 +24,7 @@ interface TierMatrixResponse {
 
 const TIER_COLUMNS: Array<{ key: TierKey; label: string; badgeCls: string }> = [
   { key: "free", label: "Free", badgeCls: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
-  { key: "bronze", label: "Bronze", badgeCls: "bg-orange-500/15 text-orange-600 dark:text-orange-300" },
-  { key: "silver", label: "Silver", badgeCls: "bg-slate-400/20 text-slate-700 dark:text-slate-200" },
-  { key: "gold", label: "Gold", badgeCls: "bg-amber-500/15 text-amber-600 dark:text-amber-300" },
+  { key: "pro", label: "Pro", badgeCls: "bg-amber-500/15 text-amber-600 dark:text-amber-300" },
 ];
 
 export default function TierMatrixPage() {

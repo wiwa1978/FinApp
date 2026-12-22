@@ -117,6 +117,7 @@
       "analytics": "Analyses",
       "chat": "Chat",
       "settings": "Paramètres",
+      "finappSettings": "Paramètres Finapp",
       "billing": "Portail de facturation",
       "userManagement": "Gestion des utilisateurs",
       "admin": "Panneau Admin"
@@ -153,7 +154,8 @@
       "security": "Sécurité",
       "accounts": "Comptes",
       "privacy": "Confidentialité",
-      "appearance": "Apparence"
+      "appearance": "Apparence",
+      "finapp": "Finapp"
     },
     "appearance": {
       "title": "Apparence",
@@ -1271,6 +1273,7 @@
       "renewsLabel": "Renouvellement",
       "unknownPeriod": "Inconnu",
       "upgrade": "Ameliorer",
+      "currentPlan": "Formule actuelle",
       "mostPopular": "Le plus populaire",
       "planDescription": "Accès SaaS récurrent facturé chaque {interval}",
       "choosePlan": "Choisir {plan}",
@@ -1380,32 +1383,110 @@
     "refreshResults": "Actualiser les résultats"
   },
   "landing": {
-    "badge": "Sécurisé par défaut",
-    "title": "Livrez votre produit, pas votre plomberie",
-    "subtitle": "Authentification, facturation et console d'administration sont déjà en place : concentrez-vous sur ce qui rend votre produit unique.",
+    "badge": "Conçu pour les investisseurs belges",
+    "title": "Maîtrisez la taxe belge de 10% sur les plus-values. Sans effort.",
+    "subtitle": "Suivez votre portefeuille multi-courtiers, simulez vos ventes avant d'agir, optimisez votre exonération annuelle de 10 000 € et synchronisez vos comptes bancaires dans un seul espace.",
     "primary": "Commencer gratuitement",
     "secondary": "Se connecter",
-    "featuresTitle": "Tout ce qu'il faut pour se lancer",
+    "dashboardCta": "Ouvrir l'espace",
+    "preview": {
+      "label": "Cockpit Fiscal & Patrimonial Belge",
+      "netWorth": "Patrimoine Net Total",
+      "netWorthDelta": "+14,2% YTD",
+      "exemptionLabel": "Exonération 2026 utilisée",
+      "exemptionValue": "4 250 € / 10 000 €",
+      "exemptionRemaining": "5 750 € d'exonération restante",
+      "cgtDue": "Taxe 10% estimée",
+      "cgtDueValue": "0,00 €",
+      "cgtNote": "Couvert par l'exonération annuelle",
+      "dividendRecovery": "Précompte Dividendes Récupérable",
+      "dividendRecoveryValue": "257,70 €",
+      "harvestTipTitle": "Opportunité Tax-Loss Harvesting",
+      "harvestTipBody": "Réalisez -1 180 € sur 2 positions avant le 31 décembre pour compenser vos plus-values et économiser 118 €."
+    },
+    "ticker": [
+      "Taxe Belge 10% Plus-Values",
+      "Suivi Exonération 10 000 € / an",
+      "Photo 31/12/2025 & Lots FIFO",
+      "TOB & Récupération Précompte Dividendes",
+      "DEGIRO · Bolero · Saxo · IBKR",
+      "ETF X-Ray & Analyse de Chevauchement",
+      "Open Banking PSD2 & Budgets",
+      "NL · EN · FR"
+    ],
+    "featuresEyebrow": "Tout dans un seul cockpit",
+    "featuresTitle": "Pensé pour la fiscalité belge et les vrais portefeuilles",
+    "featuresSubtitle": "Fini les tableurs approximatifs. Chaque calcul, import et simulation respecte la législation belge.",
     "features": [
       {
-        "title": "Connexion sécurisée",
-        "body": "E-mail et mot de passe, passkeys et authentification à deux facteurs, avec des sessions que vous pouvez consulter et révoquer."
+        "title": "Moteur 10% Plus-Values & FIFO",
+        "body": "Appariement FIFO automatique, cours de référence au 31/12/2025 et suivi en direct de votre exonération de 10 000 €."
       },
       {
-        "title": "Facturation intégrée",
-        "body": "Abonnements, crédits ponctuels et historique de facturation complet, via Dodo Payments."
+        "title": "Simulateur de Vente & Optimiseur",
+        "body": "Visualisez l'impact fiscal exact avant de vendre et repérez les opportunités de tax-loss harvesting avant la fin d'année."
       },
       {
-        "title": "Console d'administration",
-        "body": "Gérez utilisateurs, accès et modèles d'e-mail depuis un site d'administration distinct et verrouillé."
+        "title": "Import Multi-Courtiers & ETF X-Ray",
+        "body": "Importez vos ordres depuis DEGIRO, Bolero, Saxo, IBKR et plus. Analysez la composition réelle et les doublons de vos ETF."
       },
       {
-        "title": "Dans votre langue",
-        "body": "Anglais, néerlandais et français d'office, avec dates et heures dans le format de votre choix."
+        "title": "TOB & Récupération Précompte",
+        "body": "Vérifiez la taxe boursière (TOB) et suivez le précompte mobilier récupérable sur vos dividendes pour votre déclaration."
+      },
+      {
+        "title": "Open Banking & Trésorerie",
+        "body": "Connectez vos banques belges via PSD2 pour suivre dépenses, budgets et patrimoine net global aux côtés de vos titres."
+      },
+      {
+        "title": "Calculateurs Financiers Belges",
+        "body": "Six calculateurs dédiés : plus-value 10%, comparateur TOB, récupération de dividendes, intérêts composés/FIRE et crédit hypothécaire."
       }
     ],
-    "ctaTitle": "Prêt à construire ?",
-    "ctaBody": "Créez votre compte en moins d'une minute.",
-    "ctaButton": "Créer un compte"
+    "pricingEyebrow": "Formules SaaS simples",
+    "pricingTitle": "Commencez gratuitement, évoluez selon vos besoins",
+    "pricingSubtitle": "Des offres mensuelles transparentes pour les investisseurs ETF, investisseurs actifs et gestionnaires de patrimoine.",
+    "popularBadge": "Le plus populaire",
+    "perMonth": "/mois",
+    "choosePlan": "Commencer",
+    "plans": [
+      {
+        "name": "Bronze",
+        "price": "9 €",
+        "description": "Suivi essentiel de portefeuille et marchés",
+        "features": [
+          "Vue Portefeuille & Imports Courtiers",
+          "Aperçu Marchés & Liste de suivi",
+          "Calculateurs de base (10% & TOB)"
+        ]
+      },
+      {
+        "name": "Silver",
+        "price": "19 €",
+        "description": "Suite fiscale belge & bancaire complète",
+        "popular": true,
+        "features": [
+          "Tout le plan Bronze",
+          "Simulateur 10% & PDF Déclaration",
+          "Analyse Portefeuille & Suivi Dividendes",
+          "Banque Personnelle, Budgets & Insights",
+          "Calculateur Récupération Précompte"
+        ]
+      },
+      {
+        "name": "Gold",
+        "price": "39 €",
+        "description": "Optimisation fiscale maximale & recherche",
+        "features": [
+          "Tout le plan Silver",
+          "Optimiseur Tax-Loss Harvesting & Scénarios",
+          "Screener Actions & ETF + Comparateur",
+          "Calculateurs Avancés FIRE & Hypothèque"
+        ]
+      }
+    ],
+    "ctaTitle": "Prenez le contrôle de votre portefeuille et de vos impôts belges",
+    "ctaBody": "Créez votre compte en moins d'une minute et importez votre premier relevé courtier.",
+    "ctaButton": "Créer un compte gratuit"
   }
 }

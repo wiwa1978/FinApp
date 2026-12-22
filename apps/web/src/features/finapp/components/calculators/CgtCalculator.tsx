@@ -3,6 +3,10 @@
 import React, { useMemo, useState } from "react";
 import { evaluatePre2026BlockGain } from "@product/core";
 import { formatEur } from "@product/contracts";
+import {
+  CalculatorExplainLayout,
+  type CalculatorExplanation,
+} from "./CalculatorExplainPane";
 
 export function CgtCalculator({ isNl }: { isNl: boolean }) {
   const [quantity, setQuantity] = useState("100");
@@ -80,8 +84,64 @@ export function CgtCalculator({ isNl }: { isNl: boolean }) {
   const inputCls =
     "w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm tabular-nums dark:border-[var(--app-border)] dark:bg-[var(--app-surface-alt)]";
 
+  const explanation: CalculatorExplanation = {
+    summary: isNl
+      ? `Bij verkoop van ${Number(quantity) || 0} stuks aan ${formatEur(Number(salePrice) || 0)} realiseer je ${formatEur(result.realizedGainEur, { signed: true })} meerwaarde en betaal je ${formatEur(result.additionalTaxDue)} belasting.`
+      : `Selling ${Number(quantity) || 0} shares at ${formatEur(Number(salePrice) || 0)} realizes ${formatEur(result.realizedGainEur, { signed: true })} capital gain with ${formatEur(result.additionalTaxDue)} tax due.`,
+    inputs: [
+      {
+        label: isNl ? "Verkoopopbrengst" : "Sale proceeds",
+        value: formatEur(result.proceeds),
+        detail: `${Number(quantity) || 0} × ${formatEur(Number(salePrice) || 0)}`,
+      },
+      {
+        label: isNl ? "Fiscale basisprijs" : "Tax cost basis",
+        value: formatEur(result.basisUnitPriceEur),
+        detail: isPre2026
+          ? isNl
+            ? `Regel: ${result.rule} (fotomoment 31/12/2025: ${formatEur(Number(snapshotPrice) || 0)})`
+            : `Rule: ${result.rule} (2025-12-31 snapshot: ${formatEur(Number(snapshotPrice) || 0)})`
+          : isNl
+            ? "Aangekocht vanaf 2026 (aankoopprijs geldt)"
+            : "Acquired from 2026 onward (purchase price applies)",
+      },
+      {
+        label: isNl ? "Totale vrijstelling" : "Total exemption",
+        value: formatEur(result.totalExemption),
+        detail: isNl
+          ? `€10.000 basis + ${formatEur(Math.min(5000, Math.max(0, Number(carryForward) || 0)))} overdracht`
+          : `€10,000 base + ${formatEur(Math.min(5000, Math.max(0, Number(carryForward) || 0)))} carry-forward`,
+      },
+    ],
+    calculations: [
+      {
+        label: isNl ? "Gerealiseerde meerwaarde" : "Realized gain",
+        value: formatEur(result.realizedGainEur, { signed: true }),
+        detail: `(${formatEur(Number(salePrice) || 0)} − ${formatEur(result.basisUnitPriceEur)}) × ${Number(quantity) || 0}`,
+      },
+      {
+        label: isNl ? "Benutte vrijstelling" : "Exemption applied",
+        value: formatEur(result.exemptionUsed),
+        detail: isNl
+          ? `Rekening houdend met ${formatEur(Number(priorNetGain) || 0)} eerdere meerwaarde`
+          : `Accounting for ${formatEur(Number(priorNetGain) || 0)} prior net gain`,
+      },
+      {
+        label: isNl ? "10% meerwaardebelasting" : "10% tax due",
+        value: formatEur(result.additionalTaxDue),
+        detail: isNl
+          ? "10% op het belastbaar gedeelte boven de vrijstelling"
+          : "10% on the taxable gain above the exemption",
+      },
+    ],
+    note: isNl
+      ? "Aandelen aangekocht vóór 2026 gebruiken tot 31/12/2030 de hoogste van je aankoopprijs of het fotomoment (31/12/2025)."
+      : "Shares acquired before 2026 use the higher of your original cost or the 2025-12-31 snapshot through 2030.",
+  };
+
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <CalculatorExplainLayout isNl={isNl} explanation={explanation}>
+      <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-[var(--app-border)] dark:bg-[var(--app-surface)]">
         <h3 className="text-sm font-semibold">
           {isNl
@@ -250,6 +310,7 @@ export function CgtCalculator({ isNl }: { isNl: boolean }) {
           </div>
         )}
       </div>
-    </div>
+      </div>
+    </CalculatorExplainLayout>
   );
 }

@@ -6,6 +6,7 @@ export const assetTypeEnumSchema = z.enum([
   "ETF_ACC_NON_BE",
   "ETF_ACC_BE",
   "BOND",
+  "COMMODITY",
   "FUND",
   "CRYPTO",
   "OTHER",

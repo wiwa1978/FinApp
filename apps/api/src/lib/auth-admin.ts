@@ -1,5 +1,8 @@
+import { getAuthCookiePrefix } from "@platform/auth-shared";
 import { errorCode, errorResultSchema } from "@platform/contracts";
 
+import { useSecureCookies } from "../config/cookies";
+import { env } from "../env";
 import { errorPayload } from "./http";
 
 type AdminAuthApi = {
@@ -64,4 +67,52 @@ export async function createJsonResponseFromAuthResponse(response: Response, fal
 
   copySetCookieHeader(response, result);
   return result;
+}
+
+export function clearSessionCookieHeader(
+  realm: "public" | "admin",
+  cookieName: "session_token" | "session_data" = "session_token",
+) {
+  const cookiePrefix = getAuthCookiePrefix(env.API_URL, realm);
+  const secure = useSecureCookies();
+  const parts = [
+    `${secure ? "__Secure-" : ""}${cookiePrefix}.${cookieName}=`,
+    "Path=/",
+    "HttpOnly",
+    "Max-Age=0",
+    `SameSite=${env.COOKIE_SAMESITE}`,
+  ];
+
+  if (env.COOKIE_DOMAIN) parts.push(`Domain=${env.COOKIE_DOMAIN}`);
+  if (secure) parts.push("Secure");
+
+  return parts.join("; ");
+}
+
+/**
+ * Mirrors the Better Auth admin-realm session_token cookie to the public-realm
+ * cookie prefix so an impersonated session created in apps/admin is active in apps/web.
+ */
+export function mirrorAdminImpersonationCookieToPublic(response: Response) {
+  const adminPrefix = getAuthCookiePrefix(env.API_URL, "admin");
+  const publicPrefix = getAuthCookiePrefix(env.API_URL, "public");
+  const getSetCookie = (response.headers as Headers & { getSetCookie?: () => string[] }).getSetCookie;
+  const setCookies = typeof getSetCookie === "function"
+    ? getSetCookie.call(response.headers)
+    : (() => {
+        const single = response.headers.get("set-cookie");
+        return single ? [single] : [];
+      })();
+
+  const escapedAdminPrefix = adminPrefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`^(__Secure-)?${escapedAdminPrefix}\\.session_token=(.*)$`);
+
+  for (const cookie of setCookies) {
+    const match = cookie.match(pattern);
+    if (match) {
+      const securePrefix = match[1] ?? "";
+      const rest = match[2];
+      response.headers.append("set-cookie", `${securePrefix}${publicPrefix}.session_token=${rest}`);
+    }
+  }
 }

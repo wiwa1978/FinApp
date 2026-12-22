@@ -59,6 +59,7 @@ const ASSET_TYPE_FILTERS = [
   { id: "ETF_DIST", nl: "ETF (Dist.)", en: "ETF (Dist.)" },
   { id: "CRYPTO", nl: "Crypto", en: "Crypto" },
   { id: "BOND", nl: "Obligaties", en: "Bonds" },
+  { id: "COMMODITY", nl: "Grondstoffen", en: "Commodities" },
 ];
 
 export function PortfolioOverviewChart({
@@ -360,7 +361,7 @@ export function PortfolioOverviewChart({
               </button>
 
               {breakdownOpen && analyticsBreakdown && (
-                <div className="absolute left-0 top-full z-30 mt-2 w-80 rounded-xl border border-slate-700/80 bg-[var(--app-surface-alt)] p-4 text-xs shadow-2xl">
+                <div className="absolute left-0 top-full z-30 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-700/80 bg-[var(--app-surface-alt)] p-4 text-xs shadow-2xl">
                   <div className="mb-2.5 flex items-center justify-between border-b border-slate-800 pb-2">
                     <span className="font-semibold text-slate-100">
                       {isNl

@@ -16,9 +16,9 @@ export function BackendSidebarHeader() {
     <SidebarHeader className="h-14 justify-center p-0">
       <SidebarGroupLabel
             className={cn(
-              "text-primary flex h-14 flex-col items-start justify-center py-0",
-              // Use less padding when collapsed, more when expanded
-              collapsed ? "px-2" : "px-6",
+              "text-primary flex h-14 flex-col justify-center py-0",
+              // Center logo when collapsed, left-align when expanded
+              collapsed ? "items-center px-0" : "items-start px-6",
               // Prevent hiding and shifting in collapsed state
               "mt-0! opacity-100! group-data-[collapsible=icon]:mt-0! group-data-[collapsible=icon]:opacity-100!"
             )}

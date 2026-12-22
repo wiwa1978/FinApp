@@ -159,6 +159,11 @@ async function SubscriptionBillingPage({ checkoutOutcome, locale, plans }: {
     getBillingAddressOptions(locale),
   ]);
 
+  const activePlanKey =
+    subscription && !["canceled", "expired"].includes(subscription.status)
+      ? subscription.planKey
+      : null;
+
   return (
     <SubscriptionBillingClientWrapper addresses={addresses} checkoutOutcome={checkoutOutcome} plans={plans}>
       <div className="space-y-6">
@@ -168,7 +173,7 @@ async function SubscriptionBillingPage({ checkoutOutcome, locale, plans }: {
         </div>
 
         <SubscriptionStatus subscription={subscription} />
-        {!subscription || ["canceled", "expired"].includes(subscription.status) ? <SubscriptionPricing /> : null}
+        <SubscriptionPricing currentPlanKey={activePlanKey} />
         <SubscriptionHistory payments={payments} />
       </div>
     </SubscriptionBillingClientWrapper>

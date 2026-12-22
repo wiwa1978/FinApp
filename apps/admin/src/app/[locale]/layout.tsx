@@ -55,6 +55,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <ThemeProvider
       attribute="class"
       defaultTheme="system"
+      defaultColorTheme="forest"
       enableSystem
       disableTransitionOnChange
     >

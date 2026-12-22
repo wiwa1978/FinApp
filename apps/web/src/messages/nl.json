@@ -117,6 +117,7 @@
       "analytics": "Analyses",
       "chat": "Chat",
       "settings": "Instellingen",
+      "finappSettings": "Finapp instellingen",
       "billing": "Facturatieportaal",
       "userManagement": "Gebruikersbeheer",
       "admin": "Admin Paneel"
@@ -153,7 +154,8 @@
       "security": "Beveiliging",
       "accounts": "Accounts",
       "privacy": "Privacy",
-      "appearance": "Weergave"
+      "appearance": "Weergave",
+      "finapp": "Finapp"
     },
     "appearance": {
       "title": "Weergave",
@@ -1271,6 +1273,7 @@
       "renewsLabel": "Vernieuwt",
       "unknownPeriod": "Onbekend",
       "upgrade": "Upgraden",
+      "currentPlan": "Huidig plan",
       "mostPopular": "Meest populair",
       "planDescription": "Terugkerende SaaS-toegang, gefactureerd per {interval}",
       "choosePlan": "Kies {plan}",
@@ -1380,32 +1383,110 @@
     "refreshResults": "Resultaten vernieuwen"
   },
   "landing": {
-    "badge": "Standaard veilig",
-    "title": "Lanceer je product, niet je infrastructuur",
-    "subtitle": "Authenticatie, facturatie en een beheerconsole staan klaar, zodat je je kunt richten op wat jouw product uniek maakt.",
+    "badge": "Gebouwd voor Belgische beleggers",
+    "title": "Krijg grip op de 10% meerwaardebelasting. Moeiteloos.",
+    "subtitle": "Volg je portefeuille over meerdere brokers, simuleer verkopen vóór je handelt, optimaliseer je jaarlijkse vrijstelling van €10.000 en koppel je bankrekeningen—alles in één cockpit.",
     "primary": "Gratis starten",
     "secondary": "Aanmelden",
-    "featuresTitle": "Alles wat je nodig hebt om te lanceren",
+    "dashboardCta": "Open werkruimte",
+    "preview": {
+      "label": "Belgische Fiscale & Vermogenscockpit",
+      "netWorth": "Totaal Vermogen",
+      "netWorthDelta": "+14,2% YTD",
+      "exemptionLabel": "Benutte Vrijstelling 2026",
+      "exemptionValue": "€4.250 / €10.000",
+      "exemptionRemaining": "Nog €5.750 belastingvrije ruimte over",
+      "cgtDue": "Geschatte 10% Meerwaardebelasting",
+      "cgtDueValue": "€0,00",
+      "cgtNote": "Volledig gedekt door jaarlijkse vrijstelling",
+      "dividendRecovery": "Recupereerbare RV Dividenden",
+      "dividendRecoveryValue": "€257,70",
+      "harvestTipTitle": "Tax-Loss Harvesting Kans",
+      "harvestTipBody": "Realiseer -€1.180 op 2 posities vóór 31 december om gerealiseerde winsten te compenseren en €118 te besparen."
+    },
+    "ticker": [
+      "10% Belgische Meerwaardebelasting",
+      "€10.000 Jaarlijkse Vrijstelling Tracker",
+      "31/12/2025 Foto & FIFO Loten",
+      "TOB & Dividend RV Terugvordering",
+      "DEGIRO · Bolero · Saxo · IBKR",
+      "ETF X-Ray & Overlap Analyse",
+      "PSD2 Open Banking & Budgetten",
+      "NL · EN · FR"
+    ],
+    "featuresEyebrow": "Alles in één cockpit",
+    "featuresTitle": "Afgestemd op Belgische fiscaliteit en echte portefeuilles",
+    "featuresSubtitle": "Geen losse spreadsheets meer. Elke berekening, import en simulatie volgt de Belgische regels.",
     "features": [
       {
-        "title": "Veilig aanmelden",
-        "body": "E-mail en wachtwoord, passkeys en tweestapsverificatie, met sessies die je kunt bekijken en intrekken."
+        "title": "10% Meerwaarde & FIFO Engine",
+        "body": "Automatische FIFO-lotverwerking, referentiekoersen op 31/12/2025 en live opvolging van je €10.000 vrijstelling."
       },
       {
-        "title": "Facturatie inbegrepen",
-        "body": "Abonnementen, eenmalige credits en een volledige factuurgeschiedenis via Dodo Payments."
+        "title": "Verkoopsimulator & Optimalisatie",
+        "body": "Bekijk de exacte fiscale impact vóór je verkoopt en ontdek kansen voor tax-loss harvesting vóór het jaareinde."
       },
       {
-        "title": "Beheerconsole",
-        "body": "Beheer gebruikers, toegang en e-mailsjablonen vanuit een aparte, afgeschermde beheersite."
+        "title": "Multi-Broker Import & ETF X-Ray",
+        "body": "Importeer transacties van DEGIRO, Bolero, Saxo, IBKR en meer. Analyseer onderliggende ETF-posities en overlap."
       },
       {
-        "title": "Voor jouw taal",
-        "body": "Engels, Nederlands en Frans standaard, met datums en tijden in het formaat dat je verkiest."
+        "title": "TOB & Dividend RV Recuperatie",
+        "body": "Controleer de verschuldigde beurstaks (TOB) en bereken je recupereerbare roerende voorheffing voor je belastingaangifte."
+      },
+      {
+        "title": "Open Banking & Cashflow",
+        "body": "Koppel je Belgische bankrekeningen via PSD2 en volg uitgaven, budgetten en totaal vermogen naast je beleggingen."
+      },
+      {
+        "title": "Belgische Financiële Calculators",
+        "body": "Zes gespecialiseerde calculators voor 10% meerwaardebelasting, TOB-vergelijker, dividend-RV, FIRE en hypotheek."
       }
     ],
-    "ctaTitle": "Klaar om te bouwen?",
-    "ctaBody": "Maak je account aan in minder dan een minuut.",
-    "ctaButton": "Account aanmaken"
+    "pricingEyebrow": "Heldere SaaS-formules",
+    "pricingTitle": "Start gratis, schaal mee wanneer je meer wilt",
+    "pricingSubtitle": "Transparante maandelijkse pakketten voor ETF-beleggers, actieve beleggers en vermogensopbouwers.",
+    "popularBadge": "Meest gekozen",
+    "perMonth": "/maand",
+    "choosePlan": "Start nu",
+    "plans": [
+      {
+        "name": "Bronze",
+        "price": "€9",
+        "description": "Essentiële portefeuille- & marktopvolging",
+        "features": [
+          "Portefeuilleoverzicht & Broker-imports",
+          "Marktenoverzicht & Volglijst",
+          "Basiscalculators (10% Meerwaarde & TOB)"
+        ]
+      },
+      {
+        "name": "Silver",
+        "price": "€19",
+        "description": "Volledige Belgische fiscale & banksuite",
+        "popular": true,
+        "features": [
+          "Alles uit Bronze",
+          "10% Meerwaardesimulator & Aangiftecheck PDF",
+          "Portefeuilleanalyse & Dividendtracker",
+          "Persoonlijk Bankieren, Budgetten & Inzichten",
+          "Dividend RV Terugvordering Calculator"
+        ]
+      },
+      {
+        "name": "Gold",
+        "price": "€39",
+        "description": "Maximale fiscale optimalisatie & research",
+        "features": [
+          "Alles uit Silver",
+          "Tax-Loss Harvesting Optimizer & Scenario's",
+          "Aandelen- & ETF-screener + Vergelijker",
+          "Geavanceerde FIRE- & Hypotheekcalculators"
+        ]
+      }
+    ],
+    "ctaTitle": "Neem de regie over je Belgische portefeuille en belastingen",
+    "ctaBody": "Maak in minder dan een minuut je account aan en importeer je eerste brokeroverzicht.",
+    "ctaButton": "Gratis account aanmaken"
   }
 }

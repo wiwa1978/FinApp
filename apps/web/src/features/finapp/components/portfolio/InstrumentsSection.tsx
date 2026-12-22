@@ -18,6 +18,7 @@ const ASSET_TYPES: AssetType[] = [
   "ETF_ACC_NON_BE",
   "ETF_ACC_BE",
   "BOND",
+  "COMMODITY",
   "FUND",
   "CRYPTO",
   "OTHER",

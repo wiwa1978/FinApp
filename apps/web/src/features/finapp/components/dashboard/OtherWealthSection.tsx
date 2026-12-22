@@ -16,6 +16,8 @@ const CATEGORIES: Array<{
 }> = [
   { id: "PENSION_SAVINGS", nl: "Pensioensparen", en: "Pension savings" },
   { id: "SAVINGS_ACCOUNT", nl: "Spaarrekening", en: "Savings account" },
+  { id: "BONDS", nl: "Obligaties / Staatsbon", en: "Bonds / Gov. notes" },
+  { id: "COMMODITIES", nl: "Grondstoffen / Edelmetalen", en: "Commodities / Precious metals" },
   { id: "REAL_ESTATE", nl: "Vastgoed", en: "Real estate" },
   { id: "OTHER", nl: "Iets anders", en: "Other" },
 ];

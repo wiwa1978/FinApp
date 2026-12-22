@@ -1,6 +1,7 @@
 import * as React from "react"
 import { type Metadata } from "next";
 import { redirect } from "next/navigation";
+import { ImpersonationBanner } from "@/components/layout/backend/admin/users/impersonation-banner"
 import { BackendBannerNotification } from "@/components/layout/backend/shared/backend-banner-notification"
 import { DashboardSidebar } from "@/components/layout/backend/shared/dashboard-sidebar"
 import { DashboardNavProvider } from "@/components/providers/backend-nav-provider"
@@ -31,6 +32,7 @@ export default async function DashboardLayout({
     <UserDateTimeProvider initialPreferences={session.user}>
     <DashboardNavProvider>
       <DashboardSidebar>
+        <ImpersonationBanner />
         <BackendBannerNotification locale={locale} />
         {children}
       </DashboardSidebar>

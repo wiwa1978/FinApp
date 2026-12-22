@@ -1,4 +1,3 @@
-import { getAuthCookiePrefix } from "@platform/auth-shared";
 import { Hono, type MiddlewareHandler } from "hono";
 import { requestId } from "hono/request-id";
 
@@ -11,7 +10,7 @@ import type { PlatformServices } from "./bootstrap";
 import { createPlatformModuleRegistry } from "./composition/modules";
 import type { AppEnv } from "./context";
 import { env } from "./env";
-import { useSecureCookies } from "./config/cookies";
+import { clearSessionCookieHeader } from "./lib/auth-admin";
 import { forbidden } from "./lib/http";
 import { corsMiddleware } from "./middleware/cors";
 import { errorHandler } from "./middleware/error-handler";
@@ -36,23 +35,6 @@ const impersonationAllowedAdminAuthMutations = new Set([
   "/admin-auth/admin/stop-impersonating",
   "/admin-auth/sign-out",
 ]);
-
-function clearSessionCookieHeader(realm: "public" | "admin") {
-  const cookiePrefix = getAuthCookiePrefix(env.API_URL, realm);
-  const secure = useSecureCookies();
-  const parts = [
-    `${secure ? "__Secure-" : ""}${cookiePrefix}.session_token=`,
-    "Path=/",
-    "HttpOnly",
-    "Max-Age=0",
-    `SameSite=${env.COOKIE_SAMESITE}`,
-  ];
-
-  if (env.COOKIE_DOMAIN) parts.push(`Domain=${env.COOKIE_DOMAIN}`);
-  if (secure) parts.push("Secure");
-
-  return parts.join("; ");
-}
 
 function mountProductRoute(
   app: Hono<AppEnv>,

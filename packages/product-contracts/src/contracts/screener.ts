@@ -5,7 +5,8 @@ export type EtfScreenerCategory =
   | "EUROPE"
   | "EM"
   | "THEMATIC"
-  | "BONDS_COMMODITIES"
+  | "BONDS"
+  | "COMMODITIES"
   | "CUSTOM";
 
 export type ScreenerChartRange =

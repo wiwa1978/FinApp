@@ -2,7 +2,7 @@ import { Hono } from "hono";
 
 import type { AppEnv } from "../context";
 import type { PlatformServices } from "../bootstrap";
-import { createJsonResponseFromAuthResponse, resolveAdminAuthApi } from "../lib/auth-admin";
+import { clearSessionCookieHeader, createJsonResponseFromAuthResponse, resolveAdminAuthApi } from "../lib/auth-admin";
 import { serverError } from "../lib/http";
 import { isRecord } from "../lib/utils";
 import { getAuditRequestContext } from "../modules/audit/service";
@@ -29,6 +29,8 @@ export function createAuthRouter(services: PlatformServices, authModule: Platfor
     const jsonResponse = await createJsonResponseFromAuthResponse(response, "Failed to stop impersonation");
     const payload = await jsonResponse.clone().json().catch(() => null);
     if (jsonResponse.ok && isSuccessfulMutationResult(payload)) {
+      jsonResponse.headers.append("set-cookie", clearSessionCookieHeader("public", "session_token"));
+      jsonResponse.headers.append("set-cookie", clearSessionCookieHeader("public", "session_data"));
       await services.auditService.recordAuditEntry({
         ...getAuditRequestContext(c),
         action: "admin.impersonation.stop",

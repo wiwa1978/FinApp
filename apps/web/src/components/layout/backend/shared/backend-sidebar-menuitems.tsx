@@ -59,37 +59,49 @@ export default function BackendSidebarMenuItems() {
   return (
     <>
       {grouped.map((group, groupIdx) => (
-        <div key={group.groupKey ?? `group-${groupIdx}`} className={cn(groupIdx > 0 && "pt-3")}>
+        <div key={group.groupKey ?? `group-${groupIdx}`} className={cn(groupIdx > 0 && "pt-2")}>
           {group.groupKey ? (
-            <SidebarGroupLabel className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">
+            <SidebarGroupLabel className="h-6 px-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
               {t(group.groupKey as Parameters<typeof t>[0])}
             </SidebarGroupLabel>
           ) : null}
           <div className="space-y-0.5">
-            {group.items.map((item) => (
-              <SidebarMenuItem key={item.url}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={item.active}
-                  className={cn(
-                    "hover:bg-primary/10 hover:text-primary relative h-10 w-full justify-start rounded-xl px-3 group-data-[collapsible=icon]:px-1 py-2 text-sm font-medium transition-all duration-150",
-                    item.active && "bg-primary/12 text-primary font-semibold",
-                  )}
-                >
-                  <Link
-                    href={item.url}
-                    aria-current={item.active ? "page" : undefined}
-                    onClick={handleMenuClick}
-                    className="flex cursor-pointer items-center gap-3 [&>svg]:size-5! group relative"
+            {group.items.map((item) => {
+              const itemLabel = t(item.title as Parameters<typeof t>[0]);
+              const tooltipLabel = group.groupKey
+                ? `${t(group.groupKey as Parameters<typeof t>[0])} · ${itemLabel}`
+                : itemLabel;
+              return (
+                <SidebarMenuItem key={item.url}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={item.active}
+                    tooltip={tooltipLabel}
+                    className={cn(
+                      "hover:bg-primary/10 hover:text-primary relative h-8 w-full justify-start rounded-lg px-2.5 group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0! py-1 text-[13px] font-medium transition-all duration-150",
+                      item.active && "bg-primary/12 text-primary font-semibold",
+                    )}
                   >
-                    <item.icon className="transition-colors duration-150 z-10 relative shrink-0" />
-                    <span className="truncate z-10 relative">
-                      {t(item.title as Parameters<typeof t>[0])}
-                    </span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
+                    <Link
+                      href={item.url}
+                      aria-current={item.active ? "page" : undefined}
+                      onClick={handleMenuClick}
+                      className="flex cursor-pointer items-center gap-2.5 [&>svg]:size-4! group-data-[collapsible=icon]:[&>svg]:size-5! group relative"
+                    >
+                      <item.icon
+                        className={cn(
+                          "transition-colors duration-150 z-10 relative shrink-0",
+                          item.active ? "text-primary" : "text-primary/80 group-hover:text-primary",
+                        )}
+                      />
+                      <span className="truncate z-10 relative group-data-[collapsible=icon]:hidden">
+                        {itemLabel}
+                      </span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              );
+            })}
           </div>
         </div>
       ))}

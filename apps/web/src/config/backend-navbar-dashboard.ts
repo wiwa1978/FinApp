@@ -104,13 +104,18 @@ export const UserDropdownNavItems: BackendNavDashboardItem[] = [
     icon: Settings,
   },
   {
+    title: "dashboard.nav.finappSettings",
+    url: "/extensions/settings",
+    icon: SlidersHorizontal,
+  },
+  {
     title: "dashboard.nav.billing",
     url: "/billing",
     icon: Wallet,
   },
 ];
 
-function hasBillingSurface(config: BillingSurfaceConfig) {
+export function hasBillingSurface(config: BillingSurfaceConfig) {
   const billingEnabled = config?.billing?.creditSurfacesEnabled === true
     || config?.billing?.subscriptionSurfacesEnabled === true
     || config?.billing?.transactionSurfacesEnabled === true;
@@ -136,6 +141,28 @@ export function getBackendNavItems(config: BillingSurfaceConfig): BackendNavDash
     ...(item.activePaths ? { activePaths: item.activePaths } : {}),
   }));
   return [...platformItems, ...productItems].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+export interface LockedNavDashboardItem extends BackendNavDashboardItem {
+  requiredCapability: string;
+  requiredTier: "Pro";
+}
+
+export function getLockedBackendNavItems(config: BillingSurfaceConfig): LockedNavDashboardItem[] {
+  const owned = new Set(config?.capabilities ?? []);
+  return productWebContributions
+    .flatMap((c) => c.navigation ?? [])
+    .filter((item) => item.requiredCapability && !owned.has(item.requiredCapability))
+    .map((item) => ({
+      order: item.order,
+      title: item.labelKey,
+      url: item.href,
+      icon: productNavigationIcons[item.iconKey ?? ""] ?? Package,
+      ...(item.groupKey ? { groupKey: item.groupKey } : {}),
+      requiredCapability: item.requiredCapability!,
+      requiredTier: "Pro" as const,
+    }))
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 }
 
 export function getUserDropdownNavItems(config: BillingSurfaceConfig): BackendNavDashboardItem[] {

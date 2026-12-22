@@ -15,6 +15,7 @@ const ASSET_TYPE_LABELS: Record<AssetType, string> = {
   ETF_ACC_NON_BE: "Non-BE Accumulating ETF (0.12%, cap €1,300)",
   ETF_ACC_BE: "BE-Registered Acc. ETF (1.32%, cap €4,000)",
   BOND: "Bond / ETN (0.12%, cap €1,300)",
+  COMMODITY: "Commodity / ETC (0.12%, cap €1,300)",
   FUND: "Fund (0.12%, cap €1,300)",
   CRYPTO: "Crypto (0%)",
   OTHER: "Other (0.35%, cap €1,600)",

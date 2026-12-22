@@ -1,6 +1,6 @@
 "use client";
 
-import { finappFetch } from "@/features/finapp/lib/api";
+import { finappApiUrl, finappFetch } from "@/features/finapp/lib/api";
 
 import React, { useCallback, useEffect, useState } from "react";
 import { Building2, RefreshCw } from "lucide-react";
@@ -52,7 +52,7 @@ export function EnableBankingSection({ cardClass }: { cardClass: string }) {
     setBusy(true);
     setMessage(null);
     try {
-      const redirectUrl = `${window.location.origin}/api/banking/enable-banking/callback`;
+      const redirectUrl = finappApiUrl("/api/banking/enable-banking/callback");
       const res = await finappFetch("/api/banking/enable-banking/auth", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

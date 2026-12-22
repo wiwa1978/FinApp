@@ -25,6 +25,8 @@ import type {
 export type OtherWealthCategory =
   | "PENSION_SAVINGS"
   | "SAVINGS_ACCOUNT"
+  | "BONDS"
+  | "COMMODITIES"
   | "REAL_ESTATE"
   | "OTHER";
 

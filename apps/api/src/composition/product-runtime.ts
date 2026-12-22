@@ -12,6 +12,7 @@ import { createScreenerRouter } from "../product/routes/screener";
 import { createTaxesRouter } from "../product/routes/taxes";
 import { createTransactionsRouter } from "../product/routes/transactions";
 import { createAdminTierRouter } from "../product/routes/adminTiers";
+import { createAdminInsightsRouter } from "../product/routes/adminInsights";
 import { resolveTierCapabilitiesForUser } from "../product/services/tierMatrix";
 import { exportDatabaseBackup, resetDatabase } from "../product/services/backup";
 
@@ -26,6 +27,10 @@ export function createProductRuntime(services: PlatformServices): readonly Platf
   router.route("/", createTaxesRouter(services.db));
   router.route("/", createAnalyticsRouter(services.db));
   router.route("/", createBankingRouter(services.db));
+
+  const adminRouter = new Hono<AppEnv>();
+  adminRouter.route("/", createAdminTierRouter(services.db));
+  adminRouter.route("/", createAdminInsightsRouter(services.db));
 
   return [
     {
@@ -57,7 +62,7 @@ export function createProductRuntime(services: PlatformServices): readonly Platf
           id: "finapp-admin",
           mountPath: "/admin/finapp",
           access: "admin",
-          router: createAdminTierRouter(services.db),
+          router: adminRouter,
         },
       ],
     },

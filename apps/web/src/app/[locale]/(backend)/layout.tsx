@@ -2,6 +2,7 @@ import * as React from "react"
 import { type Metadata } from "next";
 import { redirect } from "next/navigation";
 import { BackendBannerNotification } from "@/components/layout/backend/shared/backend-banner-notification"
+import { ImpersonationBanner } from "@/components/layout/backend/shared/impersonation-banner"
 import { DashboardSidebar } from "@/components/layout/backend/shared/dashboard-sidebar"
 import { DashboardNavProvider } from "@/components/providers/backend-nav-provider"
 import { TransactionCartProvider } from "@/components/providers/transaction-cart-provider"
@@ -36,6 +37,7 @@ export default async function DashboardLayout({
     <DashboardNavProvider initialApplicationConfig={applicationConfig}>
       <TransactionCartProvider userId={session.user.id} initialApplicationConfig={applicationConfig}>
         <CreditApprovalProvider userId={session.user.id}><ProductShellProvider><DashboardSidebar>
+          <ImpersonationBanner />
           <BackendBannerNotification locale={locale} />
           {children}
         </DashboardSidebar></ProductShellProvider></CreditApprovalProvider>

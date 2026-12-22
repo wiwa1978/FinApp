@@ -2848,6 +2848,9 @@ describe("API functional routes", () => {
     });
 
     expect(res.status).toBe(200);
+    const setCookies = (res.headers as Headers & { getSetCookie?: () => string[] }).getSetCookie?.() ?? [res.headers.get("set-cookie") ?? ""];
+    expect(setCookies.some((cookie) => cookie.includes("better-auth.session_token=") && cookie.includes("Max-Age=0"))).toBe(true);
+    expect(setCookies.some((cookie) => cookie.includes("better-auth.session_data=") && cookie.includes("Max-Age=0"))).toBe(true);
     expect(mocks.auditService.recordAuditEntry).toHaveBeenCalledWith(expect.objectContaining({
       action: "admin.impersonation.stop",
       outcome: "success",
@@ -2855,6 +2858,27 @@ describe("API functional routes", () => {
       targetType: "session",
       metadata: { stopped: true },
     }));
+  });
+
+  it("mirrors the impersonation session cookie to the public realm", async () => {
+    const userId = "66666666-6666-4666-8666-666666666666";
+    mocks.adminService.getUserById.mockResolvedValueOnce({ id: userId, role: "user", banned: false });
+    const authResponse = new Response(JSON.stringify({ success: true }), { status: 200 });
+    authResponse.headers.append("set-cookie", "better-auth-admin.session_token=imp-token; Path=/; HttpOnly; SameSite=Lax");
+    authResponse.headers.append("set-cookie", "better-auth-admin.admin_session=orig-token; Path=/; HttpOnly; SameSite=Lax");
+    mocks.adminAuthApi.impersonateUser.mockResolvedValueOnce(authResponse);
+
+    const res = await app.request("/admin/users/impersonate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ userId, secret: "admin-secret-value" }),
+    });
+
+    expect(res.status).toBe(200);
+    const setCookies = (res.headers as Headers & { getSetCookie?: () => string[] }).getSetCookie?.() ?? [res.headers.get("set-cookie") ?? ""];
+    expect(setCookies.some((cookie) => cookie.startsWith("better-auth-admin.session_token=imp-token"))).toBe(true);
+    expect(setCookies.some((cookie) => cookie.startsWith("better-auth.session_token=imp-token"))).toBe(true);
+    expect(setCookies.some((cookie) => cookie.startsWith("better-auth.admin_session="))).toBe(false);
   });
 
   // Verifies admin-set passwords follow the same minimum policy as normal password flows.

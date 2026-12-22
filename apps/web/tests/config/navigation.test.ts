@@ -43,6 +43,7 @@ describe("web navigation config", () => {
   it("keeps billing history available in the dropdown when sales are disabled", () => {
     expect(getUserDropdownNavItems({ billing: { creditSurfacesEnabled: false, subscriptionSurfacesEnabled: false } })).toEqual([
       expect.objectContaining({ url: "/settings" }),
+      expect.objectContaining({ url: "/extensions/settings" }),
       expect.objectContaining({ url: "/billing" }),
     ]);
 

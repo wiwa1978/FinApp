@@ -21,6 +21,8 @@ export type { AssetType, BrokerType, TaxRegime, TransactionType };
 export type OtherWealthCategory =
   | "PENSION_SAVINGS"
   | "SAVINGS_ACCOUNT"
+  | "BONDS"
+  | "COMMODITIES"
   | "REAL_ESTATE"
   | "OTHER";
 

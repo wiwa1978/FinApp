@@ -21,9 +21,7 @@ export const tierMatrixSchema = z.object({
   billingEnforced: z.boolean(),
   tiers: z.object({
     free: z.array(z.string().refine((k) => validCapabilitySet.has(k))),
-    bronze: z.array(z.string().refine((k) => validCapabilitySet.has(k))),
-    silver: z.array(z.string().refine((k) => validCapabilitySet.has(k))),
-    gold: z.array(z.string().refine((k) => validCapabilitySet.has(k))),
+    pro: z.array(z.string().refine((k) => validCapabilitySet.has(k))),
   }),
 });
 
@@ -33,23 +31,7 @@ export const DEFAULT_TIER_MATRIX: TierMatrixConfig = {
   billingEnforced: false,
   tiers: {
     free: ["finapp.access"],
-    bronze: [
-      "finapp.access",
-      "finapp.portfolio.core",
-      "finapp.markets.basic",
-      "finapp.calculators.basic",
-    ],
-    silver: [
-      "finapp.access",
-      "finapp.portfolio.core",
-      "finapp.markets.basic",
-      "finapp.calculators.basic",
-      "finapp.portfolio.analytics",
-      "finapp.taxes",
-      "finapp.banking",
-      "finapp.calculators.dividend",
-    ],
-    gold: [...REGISTERED_CAPABILITY_KEYS],
+    pro: [...REGISTERED_CAPABILITY_KEYS],
   },
 };
 
@@ -84,9 +66,7 @@ export async function saveTierMatrix(
     billingEnforced: matrix.billingEnforced,
     tiers: {
       free: Array.from(new Set(matrix.tiers.free)),
-      bronze: Array.from(new Set(matrix.tiers.bronze)),
-      silver: Array.from(new Set(matrix.tiers.silver)),
-      gold: Array.from(new Set(matrix.tiers.gold)),
+      pro: Array.from(new Set(matrix.tiers.pro)),
     },
   };
 
@@ -136,24 +116,13 @@ export async function resolveTierCapabilitiesForUser(
     .from(userSubscriptions)
     .where(eq(userSubscriptions.userId, userId));
 
-  // Also check active subscription condition if any plan matches bronze/silver/gold
+  // Any active subscription unlocks the paid Pro tier.
   const activeSubs = await db
     .select({ planKey: userSubscriptions.planKey })
     .from(userSubscriptions)
     .where(subscriptionAccessCondition());
   const activeSet = new Set(activeSubs.map((s) => s.planKey.toLowerCase()));
-  const userPlans = subs
-    .map((s) => s.planKey.toLowerCase())
-    .filter((k) => activeSet.has(k));
+  const hasActivePaidSub = subs.some((s) => activeSet.has(s.planKey.toLowerCase()));
 
-  if (userPlans.some((k) => k.includes("gold"))) {
-    return matrix.tiers.gold;
-  }
-  if (userPlans.some((k) => k.includes("silver"))) {
-    return matrix.tiers.silver;
-  }
-  if (userPlans.some((k) => k.includes("bronze"))) {
-    return matrix.tiers.bronze;
-  }
-  return matrix.tiers.free;
+  return hasActivePaidSub ? matrix.tiers.pro : matrix.tiers.free;
 }
