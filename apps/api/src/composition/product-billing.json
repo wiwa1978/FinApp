@@ -47,6 +47,9 @@
       "currency": "EUR",
       "interval": "month",
       "popular": true,
+      "providerProductIds": {
+        "dodo": "pdt_TestFinappPro"
+      },
       "includes": [
         "finapp.portfolio.core",
         "finapp.banking",
@@ -69,7 +72,9 @@
     "liveApproved": false,
     "dodo": {
       "test_mode": {
-        "brands": {},
+        "brands": {
+          "subscriptions": "brnd_TestFinappSubscriptions"
+        },
         "historicalProductIds": {}
       },
       "live_mode": {

@@ -31,7 +31,7 @@ describe("Coolify development deployment", () => {
     expect(workflow).toContain("/api/v1/deployments/${DEPLOYMENT_UUID}");
     expect(workflow).toContain("failed|cancelled");
     expect(workflow).toContain("finished)");
-    expect(workflow).toContain('git_repository: ("git@github.com:" + $repository + ".git")');
+    expect(workflow).toContain("git_branch: $branch");
     expect(workflow).toContain("git_commit_sha: $sha");
     expect(workflow).toContain('"${commit}" != "${EXPECTED_SHA}"');
   });

@@ -129,8 +129,8 @@ describe("createPlatformModuleRegistry", () => {
 
   it("starts with the finapp catalog and free authenticated access policy", () => {
     expect(productDefinition.id).toBe("finapp");
-    expect(productDefinition.billing.enabled).toBe(false);
-    expect(productDefinition.billing.mode).toBe("credits");
+    expect(productDefinition.billing.enabled).toBe(true);
+    expect(productDefinition.billing.mode).toBe("subscriptions");
     expect(productDefinition.capabilities).toEqual(expect.arrayContaining([
       expect.objectContaining({ key: "finapp.access", defaultAccess: "allowed" }),
     ]));
