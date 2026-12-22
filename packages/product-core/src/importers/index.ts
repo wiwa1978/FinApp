@@ -79,7 +79,8 @@ export async function parseBrokerFile(
               ? input.content
               : new Uint8Array(input.content)
           );
-    matrix = parseCsvMatrix(text);
+    const sanitizedText = text.replace(/<span\b[^>]*>([\s\S]*?)<\/span>/gi, "$1");
+    matrix = parseCsvMatrix(sanitizedText);
   }
 
   const headers = matrix[0];

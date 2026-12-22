@@ -80,4 +80,86 @@ describe("Fidelity US importer", () => {
     expect(result.transactions[0]?.date).toBe("2026-04-10");
     expect(result.transactions[1]?.type).toBe("SPLIT");
   });
+
+  it("parses Fidelity Stock Plan Open Lots CSV (MMM-DD-YYYY)", async () => {
+    const csv = [
+      "Date acquired,Quantity,Cost basis,Cost basis/share,Value,Gain/loss,Sale availability date,Transfer availability date,Grant date,Share source,Holding period",
+      "Nov-30-2026,1.2120,597.33,492.85,554.03,-43.30,-,-,-,DO,Short",
+      "Sep-30-2026,13.7735,6357.99,461.61,6296.14,-61.85,-,-,Jul-01-2026,SP,Short",
+      ",",
+      "The values are displayed in USD",
+    ].join("\n");
+
+    const result = await parseBrokerFile({
+      fileName: "View open lots.csv",
+      content: csv,
+    });
+
+    expect(result.detectedBroker).toBe("FIDELITY");
+    expect(result.needsManualMapping).toBe(false);
+    expect(result.warnings).toHaveLength(0);
+    expect(result.transactions).toHaveLength(2);
+    expect(result.transactions[0]).toMatchObject({
+      date: "2026-11-30",
+      isin: "FIDELITY-STOCK-PLAN",
+      type: "BUY",
+      quantity: 1.212,
+      originalCurrency: "USD",
+      originalUnitPrice: 492.85,
+      fxRateToEur: null,
+      tobEur: 0,
+    });
+    expect(result.transactions[1]).toMatchObject({
+      date: "2026-09-30",
+      type: "BUY",
+      quantity: 13.7735,
+      originalUnitPrice: 461.61,
+    });
+  });
+
+  it("parses Fidelity Stock Plan Closed Lots CSV with HTML header and MMM/DD/YYYY dates", async () => {
+    const csv = [
+      'Date acquired,Quantity,<span style="color: rgb(0, 0, 51); background-color: rgb(255, 255, 255);">Date sold or transferred</span>,Proceeds,Cost basis,Gain/loss,Term',
+      "JUN/30/2023,1.0000,OCT/08/2026,531.12,306.49,224.63,LONG",
+      "MAR/31/2023,14.0000,SEP/16/2024,6033.83,3632.58,2401.25,LONG",
+      ",",
+      "The values are displayed in USD",
+    ].join("\n");
+
+    const result = await parseBrokerFile({
+      fileName: "View closed lots.csv",
+      content: csv,
+    });
+
+    expect(result.detectedBroker).toBe("FIDELITY");
+    expect(result.needsManualMapping).toBe(false);
+    expect(result.warnings).toHaveLength(0);
+    expect(result.transactions).toHaveLength(4);
+    expect(result.transactions[0]).toMatchObject({
+      date: "2023-06-30",
+      type: "BUY",
+      quantity: 1,
+      originalCurrency: "USD",
+      originalUnitPrice: 306.49,
+    });
+    expect(result.transactions[1]).toMatchObject({
+      date: "2026-10-08",
+      type: "SELL",
+      quantity: 1,
+      originalCurrency: "USD",
+      originalUnitPrice: 531.12,
+    });
+    expect(result.transactions[2]).toMatchObject({
+      date: "2023-03-31",
+      type: "BUY",
+      quantity: 14,
+      originalUnitPrice: 259.47,
+    });
+    expect(result.transactions[3]).toMatchObject({
+      date: "2024-09-16",
+      type: "SELL",
+      quantity: 14,
+      originalUnitPrice: 430.987857,
+    });
+  });
 });
