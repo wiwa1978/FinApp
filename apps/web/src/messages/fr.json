@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "SingleTenant-Hono-Dashboard",
-    "description": "SingleTenant-Hono-Dashboard"
+    "title": "FinApp",
+    "description": "FinApp — Suivi de Portefeuille & Taxe sur les Plus-Values"
   },
   "nav": {
     "product": "Produit",
