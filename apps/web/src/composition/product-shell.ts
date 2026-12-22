@@ -8,6 +8,6 @@ export { FinappTopbarControls as ProductTopbarControls } from "@/features/finapp
 export const productHomePath = "/dashboard";
 
 export const productShellMetadata = {
-  title: "MeerwaardeBelasting",
+  title: "FinApp",
   description: "Belgian Capital Gains Tax & Portfolio Tracker",
 };

@@ -3,6 +3,6 @@
  */
 
 export const productAdminShellMetadata = {
-  title: "Admin - MeerwaardeBelasting",
-  description: "MeerwaardeBelasting administration dashboard",
+  title: "Admin - FinApp",
+  description: "FinApp administration dashboard",
 };
