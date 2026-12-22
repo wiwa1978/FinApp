@@ -11,6 +11,11 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    server: {
+      deps: {
+        inline: ["next-intl"],
+      },
+    },
     env: {
       NEXT_PUBLIC_APP_URL: "http://localhost:3100",
       NEXT_PUBLIC_APP_NAME: "SaaS Platform Test",

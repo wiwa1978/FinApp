@@ -8,7 +8,12 @@ const providerMocks = vi.hoisted(() => ({
   ProductShellProvider: vi.fn(),
 }));
 
-vi.mock("next/navigation", () => ({ redirect: vi.fn() }));
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn(),
+  permanentRedirect: vi.fn(),
+  useRouter: vi.fn(),
+  usePathname: vi.fn(),
+}));
 vi.mock("@/lib/auth-session", () => ({ getServerSession: vi.fn() }));
 vi.mock("@/lib/api/me.server", () => ({ getMyApplicationConfigForLayoutServer: vi.fn() }));
 vi.mock("@/components/providers/backend-nav-provider", () => ({ DashboardNavProvider: providerMocks.DashboardNavProvider }));

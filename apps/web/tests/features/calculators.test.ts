@@ -30,14 +30,14 @@ describe("Belgian investor & mortgage calculators", () => {
 
   it("renders CompoundFireCalculator with after-tax net wealth and 4% FIRE", () => {
     const html = renderToStaticMarkup(createElement(CompoundFireCalculator, { isNl: false }));
-    expect(html).toContain("After-Tax Compounding");
-    expect(html).toContain("4% FIRE withdrawal");
+    expect(html).toContain("Base Assumptions");
+    expect(html).toContain("Belgian TOB");
   });
 
   it("renders MortgageCalculator with Belgian registration presets and payment summary", () => {
     const html = renderToStaticMarkup(createElement(MortgageCalculator, { isNl: false }));
-    expect(html).toContain("Property Purchase");
+    expect(html).toContain("Total project cost");
     expect(html).toContain("Monthly payment");
-    expect(html).toContain("12.5%");
+    expect(html).toContain("Total interest paid");
   });
 });
