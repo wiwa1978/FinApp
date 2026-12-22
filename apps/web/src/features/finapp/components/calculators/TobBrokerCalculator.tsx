@@ -7,6 +7,10 @@ import {
   formatEur,
   type BrokerType,
 } from "@product/contracts";
+import {
+  CalculatorExplainLayout,
+  type CalculatorExplanation,
+} from "./CalculatorExplainPane";
 
 const TOB_TIERS = [
   { id: "etf", rate: 0.0012, cap: 1300, nl: "0,12% — EU-geregistreerde ETF (max €1.300)", en: "0.12% — EU-registered ETF (cap €1,300)" },
@@ -18,6 +22,7 @@ const BROKERS: Array<{ id: BrokerType; label: string }> = [
   { id: "DEGIRO", label: "DEGIRO" },
   { id: "BOLERO", label: "Bolero" },
   { id: "SAXO", label: "Saxo" },
+  { id: "FIDELITY", label: "Fidelity" },
 ];
 
 export function TobBrokerCalculator({ isNl }: { isNl: boolean }) {
@@ -53,8 +58,45 @@ export function TobBrokerCalculator({ isNl }: { isNl: boolean }) {
   const inputCls =
     "w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm tabular-nums dark:border-[var(--app-border)] dark:bg-[var(--app-surface-alt)]";
 
+  const activeTier = TOB_TIERS.find((t) => t.id === tierId) ?? TOB_TIERS[0];
+  const cheapest = rows[0];
+  const priciest = rows[rows.length - 1];
+  const tradeValueEur = Math.max(0, Number(amount) || 0);
+  const tradesCount = Math.max(1, Math.round(Number(tradesPerYear) || 1));
+
+  const explanation: CalculatorExplanation = {
+    summary: cheapest && priciest
+      ? isNl
+        ? `Voor een order van ${formatEur(tradeValueEur)} is ${cheapest.label} het voordeligst (${formatEur(cheapest.totalEur)} per order), ${formatEur(priciest.annualTotal - cheapest.annualTotal)}/jaar goedkoper dan ${priciest.label}.`
+        : `For a ${formatEur(tradeValueEur)} order, ${cheapest.label} is cheapest (${formatEur(cheapest.totalEur)} per trade), saving ${formatEur(priciest.annualTotal - cheapest.annualTotal)}/year vs ${priciest.label}.`
+      : "",
+    inputs: [
+      {
+        label: isNl ? "Orderbedrag" : "Order size",
+        value: formatEur(tradeValueEur),
+        detail: `${tradesCount}× ${isNl ? "per jaar" : "per year"} (${currency})`,
+      },
+      {
+        label: isNl ? "TOB-tarief" : "TOB rate",
+        value: `${(activeTier.rate * 100).toFixed(2)}%`,
+        detail: isNl
+          ? `Plafond: ${formatEur(activeTier.cap)} per transactie`
+          : `Cap: ${formatEur(activeTier.cap)} per transaction`,
+      },
+    ],
+    calculations: rows.map((r) => ({
+      label: r.label,
+      value: formatEur(r.totalEur),
+      detail: `${isNl ? "TOB" : "TOB"} ${formatEur(r.tobEur)} + ${isNl ? "loon" : "fee"} ${formatEur(r.brokerageEur)} + FX ${formatEur(r.fxFeeEur)} (${formatEur(r.annualTotal)}/${isNl ? "jr" : "yr"})`,
+    })),
+    note: isNl
+      ? "Belgische beurstaks (TOB) is voor elke broker identiek; het verschil zit in het makelaarsloon en eventuele FX-kosten."
+      : "Belgian TOB tax is identical across brokers; the cost difference comes from brokerage commissions and FX fees.",
+  };
+
   return (
-    <div className="space-y-6">
+    <CalculatorExplainLayout isNl={isNl} explanation={explanation}>
+      <div className="space-y-6">
       <div className="grid gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-4 dark:border-[var(--app-border)] dark:bg-[var(--app-surface)]">
         <div>
           <label className="mb-1 block text-xs text-slate-500">
@@ -164,6 +206,7 @@ export function TobBrokerCalculator({ isNl }: { isNl: boolean }) {
           </div>
         ))}
       </div>
-    </div>
+      </div>
+    </CalculatorExplainLayout>
   );
 }

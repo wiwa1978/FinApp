@@ -18,6 +18,11 @@ const BROKER_STYLES: Record<BrokerType, { label: string; className: string }> = 
     className:
       "border-amber-500/30 bg-amber-500/10 text-amber-300",
   },
+  FIDELITY: {
+    label: "Fidelity",
+    className:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+  },
   MANUAL: {
     label: "Manual",
     className:

@@ -13,6 +13,11 @@ import {
   parseSaxoWorkbook,
 } from "./saxo";
 import { isBoleroHeaders, parseBoleroRows } from "./bolero";
+import {
+  findFidelityHeaderRow,
+  isFidelityHeaders,
+  parseFidelityRows,
+} from "./fidelity";
 import { parseGenericRows } from "./generic";
 import { parseBrokerDividends } from "./dividendParser";
 
@@ -118,6 +123,29 @@ export async function parseBrokerFile(
       warnings,
       needsManualMapping: false,
       skippedRowsCount: Math.max(0, nonEmptyDataRows - transactions.length),
+    };
+  }
+
+  const fidelityHeaderIdx = findFidelityHeaderRow(matrix);
+  if (fidelityHeaderIdx !== -1 && (fidelityHeaderIdx > 0 || isFidelityHeaders(headers))) {
+    const fHeaders = matrix[fidelityHeaderIdx] ?? headers;
+    const fDataRows = matrix.slice(fidelityHeaderIdx + 1);
+    const fNonEmpty = countNonEmptyRows(fDataRows);
+    const fSampleRows = buildSampleRows(fHeaders, fDataRows);
+    const { transactions, warnings } = parseFidelityRows(
+      fHeaders,
+      fDataRows,
+      fidelityHeaderIdx
+    );
+    return {
+      detectedBroker: "FIDELITY",
+      headers: fHeaders,
+      sampleRows: fSampleRows,
+      transactions,
+      instruments: buildInstrumentDefaults(transactions),
+      warnings,
+      needsManualMapping: false,
+      skippedRowsCount: Math.max(0, fNonEmpty - transactions.length),
     };
   }
 

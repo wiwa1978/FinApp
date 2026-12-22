@@ -113,6 +113,7 @@ export const enMessages = {
       ETF_ACC_NON_BE: "Accumulating ETF — Non-BE (TOB 0.12%, cap €1,300)",
       ETF_ACC_BE: "Accumulating ETF — BE-Registered (TOB 1.32%, cap €4,000)",
       BOND: "Bond (TOB 0.12%, cap €1,300)",
+      COMMODITY: "Commodity / ETC (TOB 0.12%, cap €1,300)",
       FUND: "Fund (TOB 0.12%, cap €1,300)",
       CRYPTO: "Crypto (TOB 0%)",
       OTHER: "Other (TOB 0.35%, cap €1,600)",
@@ -166,6 +167,7 @@ export const enMessages = {
       DEGIRO: "DEGIRO",
       SAXO: "Saxo Bank",
       BOLERO: "Bolero",
+      FIDELITY: "Fidelity (US)",
       MANUAL: "Manual",
     },
     regimes: {

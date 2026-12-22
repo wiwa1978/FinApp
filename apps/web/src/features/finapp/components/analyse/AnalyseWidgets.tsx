@@ -169,6 +169,16 @@ export function BrokerIcon({ broker }: { broker: BrokerType }) {
       </span>
     );
   }
+  if (broker === "FIDELITY") {
+    return (
+      <span
+        title="Fidelity (US)"
+        className="inline-flex rounded-md border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
+      >
+        FIDELITY
+      </span>
+    );
+  }
   return (
     <span
       title="Manual"

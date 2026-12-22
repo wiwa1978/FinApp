@@ -117,6 +117,7 @@ export const nlMessages: Messages = {
       ETF_ACC_NON_BE: "Kapitalisatie-ETF — Niet-BE (TOB 0,12%, max €1.300)",
       ETF_ACC_BE: "Kapitalisatie-ETF — BE-geregistreerd (TOB 1,32%, max €4.000)",
       BOND: "Obligatie (TOB 0,12%, max €1.300)",
+      COMMODITY: "Grondstof / ETC (TOB 0,12%, max €1.300)",
       FUND: "Fonds (TOB 0,12%, max €1.300)",
       CRYPTO: "Crypto (TOB 0%)",
       OTHER: "Overige (TOB 0,35%, max €1.600)",
@@ -170,6 +171,7 @@ export const nlMessages: Messages = {
       DEGIRO: "DEGIRO",
       SAXO: "Saxo",
       BOLERO: "Bolero",
+      FIDELITY: "Fidelity (VS)",
       MANUAL: "Handmatig",
     },
     regimes: {

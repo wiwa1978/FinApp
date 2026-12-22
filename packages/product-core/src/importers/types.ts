@@ -1,6 +1,6 @@
 import type { AssetType, TransactionType } from "@product/contracts";
 
-export type DetectedBroker = "DEGIRO" | "SAXO" | "BOLERO" | "GENERIC";
+export type DetectedBroker = "DEGIRO" | "SAXO" | "BOLERO" | "FIDELITY" | "GENERIC";
 
 export interface ParsedTransaction {
   date: string; // YYYY-MM-DD

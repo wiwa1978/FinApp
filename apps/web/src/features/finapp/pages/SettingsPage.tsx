@@ -1,36 +1,35 @@
 "use client";
 
-import { finappFetch, finappApiUrl } from "@/features/finapp/lib/api";
-
 import React, { useEffect, useState } from "react";
 import {
-  Bell,
   Briefcase,
   Building2,
   Database,
   Edit2,
-  FileSpreadsheet,
   Landmark,
-  Palette,
   Plus,
+  SlidersHorizontal,
+  Store,
   Trash2,
-  Users,
   Wallet,
 } from "lucide-react";
 import { useApp } from "@/features/finapp/components/AppProvider";
-import { BackupRestorePanel } from "@/features/finapp/components/portfolio/BackupRestorePanel";
+import { finappFetch } from "@/features/finapp/lib/api";
 import { EnableBankingSection } from "@/features/finapp/components/banking/EnableBankingSection";
-import { AppearanceThemePicker } from "@/features/finapp/components/settings/AppearanceThemePicker";
 import { TaxpayersSettingsSection } from "@/features/finapp/components/settings/TaxpayersSettingsSection";
+import { FinappDisplayPreferencesCard } from "@/features/finapp/components/settings/FinappDisplayPreferencesCard";
+import { FinappBackupCard } from "@/features/finapp/components/settings/FinappBackupCard";
+import { FinappModulesTab } from "@/features/finapp/components/settings/FinappModulesTab";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   DEFAULT_BROKER_FEE_SCHEDULES,
   DEFAULT_BROKER_TAX_REGIME,
+  formatEur,
   type BrokerFeeSchedule,
   type BrokerType,
   type TaxRegime,
 } from "@product/contracts";
 import type { AccountRecord } from "@/features/finapp/lib/serviceTypes";
-import { formatEur } from "@product/contracts";
 
 interface AccountFormState {
   id: string | null;
@@ -44,20 +43,48 @@ interface AccountFormState {
   regimeHistory: Array<{ taxYear: number; taxRegime: TaxRegime }>;
 }
 
-const BROKER_OPTIONS: BrokerType[] = ["DEGIRO", "SAXO", "BOLERO", "MANUAL"];
+const BROKER_OPTIONS: BrokerType[] = ["DEGIRO", "SAXO", "BOLERO", "FIDELITY", "MANUAL"];
 const REGIME_OPTIONS: TaxRegime[] = ["OPT_IN", "OPT_OUT", "FOREIGN"];
+
+type FinappTab = "accounts" | "banking" | "taxes" | "modules" | "preferences" | "backup";
+
+const HASH_TO_TAB: Record<string, FinappTab> = {
+  rekeningen: "accounts",
+  banking: "banking",
+  belastingen: "taxes",
+  belastingplichtigen: "taxes",
+  modules: "modules",
+  plugins: "modules",
+  meldingen: "preferences",
+  weergave: "preferences",
+  gegevens: "backup",
+};
+
+const VALID_TABS = new Set<FinappTab>([
+  "accounts",
+  "banking",
+  "taxes",
+  "modules",
+  "preferences",
+  "backup",
+]);
+
+function resolveInitialTab(): FinappTab {
+  if (typeof window === "undefined") return "accounts";
+  const hash = window.location.hash.replace(/^#/, "");
+  if (hash && HASH_TO_TAB[hash]) {
+    return HASH_TO_TAB[hash];
+  }
+  const tabParam = new URLSearchParams(window.location.search).get("tab") as FinappTab | null;
+  if (tabParam && VALID_TABS.has(tabParam)) {
+    return tabParam;
+  }
+  return "accounts";
+}
 
 export default function SettingsPage() {
   const {
     locale,
-    setLocale,
-    theme,
-    resolvedTheme,
-    setTheme,
-    colorTheme,
-    setColorTheme,
-    hideAmounts,
-    setHideAmounts,
     preferences,
     updatePreferences,
     messages,
@@ -69,14 +96,13 @@ export default function SettingsPage() {
   } = useApp();
 
   const isNl = locale === "nl";
+  const [activeTab, setActiveTab] = useState<FinappTab>(resolveInitialTab);
   const [statusError, setStatusError] = useState<string | null>(null);
   const [statusSuccess, setStatusSuccess] = useState<string | null>(null);
 
   // Taxpayer state
   const [newTaxpayerName, setNewTaxpayerName] = useState("");
-  const [editingTaxpayerId, setEditingTaxpayerId] = useState<string | null>(
-    null
-  );
+  const [editingTaxpayerId, setEditingTaxpayerId] = useState<string | null>(null);
   const [editingTaxpayerName, setEditingTaxpayerName] = useState("");
 
   // Tax Profile state
@@ -104,6 +130,19 @@ export default function SettingsPage() {
     setStatusError(err);
   };
 
+  function handleTabChange(nextTab: string) {
+    if (!VALID_TABS.has(nextTab as FinappTab)) return;
+    setActiveTab(nextTab as FinappTab);
+    const url = new URL(window.location.href);
+    url.hash = "";
+    if (nextTab === "accounts") {
+      url.searchParams.delete("tab");
+    } else {
+      url.searchParams.set("tab", nextTab);
+    }
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }
+
   function openNewAccountForm(presetBroker: BrokerType = "DEGIRO") {
     const defaultOwner = activeTaxpayer?.id ?? taxpayers[0]?.id ?? "";
     const defaultName =
@@ -111,9 +150,11 @@ export default function SettingsPage() {
         ? "Saxo Bank"
         : presetBroker === "BOLERO"
           ? "Bolero"
-          : presetBroker === "DEGIRO"
-            ? "DEGIRO"
-            : "";
+          : presetBroker === "FIDELITY"
+            ? "Fidelity"
+            : presetBroker === "DEGIRO"
+              ? "DEGIRO"
+              : "";
 
     setAccountForm({
       id: null,
@@ -177,7 +218,7 @@ export default function SettingsPage() {
       : "/api/accounts";
     const method = accountForm.id ? "PATCH" : "POST";
 
-    const res = await fetch(url, {
+    const res = await finappFetch(url, {
       method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -310,27 +351,27 @@ export default function SettingsPage() {
     showMessage(messages.settings.savedConfirmation);
   }
 
-  const navAnchors = [
-    { id: "rekeningen", label: isNl ? "Portefeuilles & Rekeningen" : "Accounts & Portfolios", icon: Briefcase },
-    { id: "banking", label: "Enable Banking (PSD2)", icon: Building2 },
-    { id: "weergave", label: isNl ? "Weergave" : "Appearance", icon: Palette },
-    { id: "belastingen", label: isNl ? "Belastingen" : "Tax Profile", icon: Landmark },
-    { id: "meldingen", label: isNl ? "Meldingen" : "Notifications", icon: Bell },
-    { id: "belastingplichtigen", label: isNl ? "Belastingplichtigen" : "Taxpayers", icon: Users },
-    { id: "gegevens", label: isNl ? "Gegevens & privacy" : "Data & Privacy", icon: Database },
-  ];
-
   const cardClass = "app-card p-6 shadow-xs";
   const inputClass =
     "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-blue-500 focus:outline-none dark:border-[var(--app-border)] dark:bg-[var(--app-surface-alt)] dark:text-slate-100";
 
+  const tabLabels = {
+    accounts: isNl ? "Rekeningen" : "Accounts",
+    banking: "Enable Banking",
+    taxes: isNl ? "Belastingen" : "Taxes",
+    modules: isNl ? "Plugins & Zijbalk" : "Plugins & Sidebar",
+    preferences: isNl ? "Voorkeuren" : "Preferences",
+    backup: isNl ? "Gegevens & back-up" : "Data & Backup",
+  };
+
   return (
     <div className="space-y-6">
+      {/* Header matching boilerplate Settings */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          {messages.settings.heading}
+        <h1 className="text-3xl font-bold">
+          {isNl ? "Finapp instellingen" : "Finapp settings"}
         </h1>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-muted-foreground">
           {messages.settings.subheading}
         </p>
       </div>
@@ -346,29 +387,38 @@ export default function SettingsPage() {
         </div>
       )}
 
-      {/* Kapitas-style 2-column Settings layout */}
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
-        {/* Left Sticky Section Nav */}
-        <nav className="hidden w-52 shrink-0 space-y-1 lg:sticky lg:top-20 lg:block">
-          {navAnchors.map((item) => {
-            const Icon = item.icon;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-[var(--app-surface-elevated)] dark:hover:text-slate-100"
-              >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
-        </nav>
+      {/* Horizontal Tabbed Settings */}
+      <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
+        <TabsList className="grid w-full grid-cols-6 lg:w-auto lg:inline-grid">
+          <TabsTrigger value="accounts" className="gap-2" aria-label={tabLabels.accounts}>
+            <Briefcase className="h-4 w-4" />
+            <span className="hidden sm:inline">{tabLabels.accounts}</span>
+          </TabsTrigger>
+          <TabsTrigger value="banking" className="gap-2" aria-label={tabLabels.banking}>
+            <Building2 className="h-4 w-4" />
+            <span className="hidden sm:inline">{tabLabels.banking}</span>
+          </TabsTrigger>
+          <TabsTrigger value="taxes" className="gap-2" aria-label={tabLabels.taxes}>
+            <Landmark className="h-4 w-4" />
+            <span className="hidden sm:inline">{tabLabels.taxes}</span>
+          </TabsTrigger>
+          <TabsTrigger value="modules" className="gap-2" aria-label={tabLabels.modules}>
+            <Store className="h-4 w-4" />
+            <span className="hidden sm:inline">{tabLabels.modules}</span>
+          </TabsTrigger>
+          <TabsTrigger value="preferences" className="gap-2" aria-label={tabLabels.preferences}>
+            <SlidersHorizontal className="h-4 w-4" />
+            <span className="hidden sm:inline">{tabLabels.preferences}</span>
+          </TabsTrigger>
+          <TabsTrigger value="backup" className="gap-2" aria-label={tabLabels.backup}>
+            <Database className="h-4 w-4" />
+            <span className="hidden sm:inline">{tabLabels.backup}</span>
+          </TabsTrigger>
+        </TabsList>
 
-        {/* Right Stacked Cards */}
-        <div className="min-w-0 flex-1 max-w-3xl space-y-8">
-          {/* 1. PORTEFEUILLES & REKENINGEN */}
-          <section id="rekeningen" className="scroll-mt-20 space-y-2.5">
+        {/* Accounts Tab */}
+        <TabsContent value="accounts" className="space-y-6">
+          <section id="rekeningen" className="space-y-2.5">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               {isNl ? "PORTEFEUILLES & REKENINGEN" : "ACCOUNTS & PORTFOLIOS"}
             </div>
@@ -386,7 +436,7 @@ export default function SettingsPage() {
                       : "Choose your broker below to create an account in one click."}
                   </p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
-                    {(["DEGIRO", "SAXO", "BOLERO", "MANUAL"] as const).map(
+                    {(["DEGIRO", "SAXO", "BOLERO", "FIDELITY", "MANUAL"] as const).map(
                       (b) => (
                         <button
                           key={b}
@@ -451,7 +501,6 @@ export default function SettingsPage() {
                         </div>
                       </div>
 
-                      {/* Kapitas-style inline fields */}
                       <div className="mt-4 grid gap-3 sm:grid-cols-3">
                         <div>
                           <label className="block text-[11px] text-slate-500">
@@ -516,7 +565,6 @@ export default function SettingsPage() {
                 </div>
               )}
 
-              {/* + Nieuwe rekening button */}
               {!accountForm && (
                 <div className="mt-4">
                   <button
@@ -532,7 +580,6 @@ export default function SettingsPage() {
                 </div>
               )}
 
-              {/* Account Create/Edit Form */}
               {accountForm && (
                 <form
                   onSubmit={(e) => void handleSaveAccount(e)}
@@ -682,7 +729,6 @@ export default function SettingsPage() {
                     </span>
                   </label>
 
-                  {/* Ownership shares when multiple taxpayers exist */}
                   {taxpayers.length > 1 && (
                     <div className="space-y-2 border-t border-slate-200 pt-3 dark:border-[var(--app-border)]">
                       <div className="text-[11px] font-semibold text-slate-500">
@@ -745,80 +791,16 @@ export default function SettingsPage() {
               )}
             </div>
           </section>
+        </TabsContent>
 
-          {/* 2. WEERGAVE */}
-          <section id="weergave" className="scroll-mt-20 space-y-2.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              {isNl ? "WEERGAVE" : "APPEARANCE"}
-            </div>
-            <div className={`${cardClass} space-y-6`}>
-              <AppearanceThemePicker
-                isNl={isNl}
-                theme={theme}
-                resolvedTheme={resolvedTheme}
-                colorTheme={colorTheme}
-                setTheme={setTheme}
-                setColorTheme={setColorTheme}
-                labels={{
-                  themeLabel: messages.shell.themeLabel,
-                  themeLight: messages.shell.themeLight,
-                  themeDark: messages.shell.themeDark,
-                  themeSystem: messages.shell.themeSystem,
-                }}
-              />
+        {/* Banking Tab */}
+        <TabsContent value="banking" className="space-y-6">
+          <EnableBankingSection cardClass={cardClass} />
+        </TabsContent>
 
-              <div
-                className="grid gap-4 border-t pt-5 sm:grid-cols-2"
-                style={{ borderColor: "var(--app-border)" }}
-              >
-                <div>
-                  <label className="block text-xs font-medium text-slate-600 dark:text-slate-300">
-                    {messages.shell.languageLabel}
-                  </label>
-                  <select
-                    value={locale}
-                    onChange={(e) => setLocale(e.target.value as "nl" | "en")}
-                    className={`mt-1.5 w-full ${inputClass}`}
-                  >
-                    <option value="nl">Nederlands</option>
-                    <option value="en">English</option>
-                  </select>
-                </div>
-
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-800 dark:text-slate-100">
-                      {messages.shell.privacySettingLabel}
-                    </div>
-                    <div className="text-[11px] text-slate-500">
-                      {messages.shell.privacySettingHint}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={hideAmounts}
-                    onClick={() => setHideAmounts(!hideAmounts)}
-                    className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition"
-                    style={{
-                      backgroundColor: hideAmounts
-                        ? "var(--app-accent)"
-                        : "var(--app-surface-elevated)",
-                    }}
-                  >
-                    <span
-                      className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
-                        hideAmounts ? "translate-x-4" : "translate-x-0.5"
-                      }`}
-                    />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 3. BELASTINGEN (Tax Profile) */}
-          <section id="belastingen" className="scroll-mt-20 space-y-2.5">
+        {/* Taxes & Taxpayers Tab */}
+        <TabsContent value="taxes" className="space-y-6">
+          <section id="belastingen" className="space-y-2.5">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               {isNl ? "BELASTINGEN" : "TAX PROFILE"}
             </div>
@@ -892,8 +874,45 @@ export default function SettingsPage() {
             </form>
           </section>
 
-          {/* 4. MELDINGEN */}
-          <section id="meldingen" className="scroll-mt-20 space-y-2.5">
+          <TaxpayersSettingsSection
+            taxpayers={taxpayers}
+            editingTaxpayerId={editingTaxpayerId}
+            editingTaxpayerName={editingTaxpayerName}
+            newTaxpayerName={newTaxpayerName}
+            cardClass={cardClass}
+            inputClass={inputClass}
+            labels={{
+              taxpayersSection: messages.settings.taxpayersSection,
+              saveButton: messages.settings.saveButton,
+              cancelButton: messages.settings.cancelButton,
+              defaultBadge: messages.settings.defaultBadge,
+              editButton: messages.settings.editButton,
+              addTaxpayerPlaceholder: messages.settings.addTaxpayerPlaceholder,
+              addTaxpayerButton: messages.settings.addTaxpayerButton,
+            }}
+            onStartEdit={(id, name) => {
+              setEditingTaxpayerId(id);
+              setEditingTaxpayerName(name);
+            }}
+            onCancelEdit={() => setEditingTaxpayerId(null)}
+            onChangeEditingName={setEditingTaxpayerName}
+            onChangeNewName={setNewTaxpayerName}
+            onRenameTaxpayer={handleRenameTaxpayer}
+            onDeleteTaxpayer={handleDeleteTaxpayer}
+            onAddTaxpayer={handleAddTaxpayer}
+          />
+        </TabsContent>
+
+        {/* Modules & Sidebar Tab */}
+        <TabsContent value="modules" className="space-y-6">
+          <FinappModulesTab />
+        </TabsContent>
+
+        {/* Preferences & Notifications Tab */}
+        <TabsContent value="preferences" className="space-y-6">
+          <FinappDisplayPreferencesCard />
+
+          <section id="meldingen" className="space-y-2.5">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               {isNl ? "MELDINGEN" : "NOTIFICATIONS"}
             </div>
@@ -966,73 +985,13 @@ export default function SettingsPage() {
               </label>
             </div>
           </section>
+        </TabsContent>
 
-          {/* 5. BELASTINGPLICHTIGEN */}
-          <TaxpayersSettingsSection
-            taxpayers={taxpayers}
-            editingTaxpayerId={editingTaxpayerId}
-            editingTaxpayerName={editingTaxpayerName}
-            newTaxpayerName={newTaxpayerName}
-            cardClass={cardClass}
-            inputClass={inputClass}
-            labels={{
-              taxpayersSection: messages.settings.taxpayersSection,
-              saveButton: messages.settings.saveButton,
-              cancelButton: messages.settings.cancelButton,
-              defaultBadge: messages.settings.defaultBadge,
-              editButton: messages.settings.editButton,
-              addTaxpayerPlaceholder: messages.settings.addTaxpayerPlaceholder,
-              addTaxpayerButton: messages.settings.addTaxpayerButton,
-            }}
-            onStartEdit={(id, name) => {
-              setEditingTaxpayerId(id);
-              setEditingTaxpayerName(name);
-            }}
-            onCancelEdit={() => setEditingTaxpayerId(null)}
-            onChangeEditingName={setEditingTaxpayerName}
-            onChangeNewName={setNewTaxpayerName}
-            onRenameTaxpayer={handleRenameTaxpayer}
-            onDeleteTaxpayer={handleDeleteTaxpayer}
-            onAddTaxpayer={handleAddTaxpayer}
-          />
-
-          {/* 6. GEGEVENS & PRIVACY */}
-          <section id="gegevens" className="scroll-mt-20 space-y-2.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              {isNl ? "GEGEVENS & PRIVACY" : "DATA & PRIVACY"}
-            </div>
-            <div className={`${cardClass} space-y-5`}>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div className="text-xs font-semibold text-slate-900 dark:text-white">
-                    {isNl ? "Excel (.xlsx) back-up" : "Excel (.xlsx) backup"}
-                  </div>
-                  <div className="text-[11px] text-slate-500">
-                    {isNl
-                      ? "Download je rekeningen, effecten, transacties, dividenden, ander vermogen en volglijst."
-                      : "Download your accounts, instruments, transactions, dividends, other wealth, and watchlist."}
-                  </div>
-                </div>
-                <a
-                  href={finappApiUrl("/api/backup/excel")}
-                  download
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
-                >
-                  <FileSpreadsheet className="h-3.5 w-3.5" />
-                  <span>{isNl ? "Download Excel" : "Download Excel"}</span>
-                </a>
-              </div>
-
-              <div className="border-t border-slate-200 pt-4 dark:border-[var(--app-border)]">
-                <BackupRestorePanel onRestored={refresh} />
-              </div>
-            </div>
-          </section>
-
-          {/* 7. ENABLE BANKING (PSD2) */}
-          <EnableBankingSection cardClass={cardClass} />
-        </div>
-      </div>
+        {/* Data & Backup Tab */}
+        <TabsContent value="backup" className="space-y-6">
+          <FinappBackupCard />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

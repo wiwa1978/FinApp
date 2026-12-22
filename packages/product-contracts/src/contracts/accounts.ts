@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const brokerEnumSchema = z.enum(["DEGIRO", "SAXO", "BOLERO", "MANUAL"]);
+export const brokerEnumSchema = z.enum(["DEGIRO", "SAXO", "BOLERO", "FIDELITY", "MANUAL"]);
 export const regimeEnumSchema = z.enum(["OPT_IN", "OPT_OUT", "FOREIGN"]);
 
 export const feeScheduleSchema = z.object({

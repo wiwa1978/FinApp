@@ -17,7 +17,7 @@ import {
 export const BACKUP_APP_ID = "meerwaardebelasting" as const;
 export const BACKUP_SCHEMA_VERSION = 1 as const;
 
-const brokerTypeSchema = z.enum(["DEGIRO", "SAXO", "BOLERO", "MANUAL"]);
+const brokerTypeSchema = z.enum(["DEGIRO", "SAXO", "BOLERO", "FIDELITY", "MANUAL"]);
 const taxRegimeSchema = z.enum(["OPT_IN", "OPT_OUT", "FOREIGN"]);
 const assetTypeSchema = z.enum([
   "STOCK",
@@ -25,6 +25,7 @@ const assetTypeSchema = z.enum([
   "ETF_ACC_NON_BE",
   "ETF_ACC_BE",
   "BOND",
+  "COMMODITY",
   "FUND",
   "CRYPTO",
   "OTHER",

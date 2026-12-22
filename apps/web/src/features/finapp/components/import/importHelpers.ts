@@ -26,6 +26,15 @@ export const BROKER_CHOICES: BrokerChoice[] = [
       "In Bolero go to Portfolio → Transaction History → Export (Excel or CSV).",
   },
   {
+    id: "fidelity",
+    label: "Fidelity (US)",
+    mappedBroker: "FIDELITY",
+    tipNl:
+      "Ga in Fidelity naar Accounts & Trade → Portfolio → Activity & Orders → Download (CSV).",
+    tipEn:
+      "In Fidelity go to Accounts & Trade → Portfolio → Activity & Orders → Download (CSV).",
+  },
+  {
     id: "belfius",
     label: "Belfius",
     tipNl:
@@ -105,6 +114,7 @@ export const BROKER_DISPLAY_NAMES: Record<DetectedBroker, string> = {
   DEGIRO: "DEGIRO",
   SAXO: "Saxo",
   BOLERO: "Bolero",
+  FIDELITY: "Fidelity",
   GENERIC: "CSV",
 };
 

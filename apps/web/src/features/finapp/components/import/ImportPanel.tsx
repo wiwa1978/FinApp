@@ -99,9 +99,11 @@ export function ImportPanel({
             ? "Saxo Bank"
             : preview.detectedBroker === "BOLERO"
               ? "Bolero"
-              : locale === "nl"
-                ? "Mijn portefeuille"
-                : "My Portfolio";
+              : preview.detectedBroker === "FIDELITY"
+                ? "Fidelity"
+                : locale === "nl"
+                  ? "Mijn portefeuille"
+                  : "My Portfolio";
       setNewAccountName(defaultName);
     }
   }, [preview, accounts.length, newAccountName, locale]);
@@ -243,7 +245,8 @@ export function ImportPanel({
         const broker: BrokerType =
           preview.detectedBroker === "DEGIRO" ||
           preview.detectedBroker === "SAXO" ||
-          preview.detectedBroker === "BOLERO"
+          preview.detectedBroker === "BOLERO" ||
+          preview.detectedBroker === "FIDELITY"
             ? preview.detectedBroker
             : "MANUAL";
         const accountName =
@@ -252,9 +255,11 @@ export function ImportPanel({
             ? "Saxo Bank"
             : broker === "BOLERO"
               ? "Bolero"
-              : broker === "DEGIRO"
-                ? "DEGIRO"
-                : "Portefeuille");
+              : broker === "FIDELITY"
+                ? "Fidelity"
+                : broker === "DEGIRO"
+                  ? "DEGIRO"
+                  : "Portefeuille");
 
         const accRes = await finappFetch("/api/accounts", {
           method: "POST",
@@ -373,7 +378,7 @@ export function ImportPanel({
   // === STATE 1: UPLOAD VIEW (Screenshot 2) ===
   if (!preview) {
     return (
-      <section className="max-w-3xl rounded-2xl border border-slate-800/90 bg-[var(--app-surface)] p-6 shadow-lg">
+      <section className="w-full max-w-5xl rounded-2xl border border-slate-800/90 bg-[var(--app-surface)] p-4 shadow-lg sm:p-6">
         <h2 className="text-sm font-semibold text-slate-100">
           {t.brokerQuestion}
         </h2>

@@ -1,4 +1,4 @@
-export type BrokerType = "DEGIRO" | "SAXO" | "BOLERO" | "MANUAL";
+export type BrokerType = "DEGIRO" | "SAXO" | "BOLERO" | "FIDELITY" | "MANUAL";
 export type TaxRegime = "OPT_IN" | "OPT_OUT" | "FOREIGN";
 export type AssetType =
   | "STOCK"
@@ -6,6 +6,7 @@ export type AssetType =
   | "ETF_ACC_NON_BE"
   | "ETF_ACC_BE"
   | "BOND"
+  | "COMMODITY"
   | "FUND"
   | "CRYPTO"
   | "OTHER";
@@ -50,6 +51,14 @@ export const DEFAULT_BROKER_FEE_SCHEDULES: Record<BrokerType, BrokerFeeSchedule>
     fxFeePercent: 0.005,
     handlingFeeEur: 0,
   },
+  FIDELITY: {
+    commissionFixedEur: 0,
+    commissionPercent: 0,
+    commissionMinEur: 0,
+    commissionMaxEur: null,
+    fxFeePercent: 0,
+    handlingFeeEur: 0,
+  },
   MANUAL: {
     commissionFixedEur: 0,
     commissionPercent: 0,
@@ -64,6 +73,7 @@ export const DEFAULT_BROKER_TAX_REGIME: Record<BrokerType, TaxRegime> = {
   DEGIRO: "FOREIGN",
   SAXO: "OPT_IN",
   BOLERO: "OPT_IN",
+  FIDELITY: "FOREIGN",
   MANUAL: "FOREIGN",
 };
 
@@ -78,6 +88,7 @@ export const TOB_DEFAULTS: Record<AssetType, TobRule> = {
   ETF_ACC_NON_BE: { rate: 0.0012, capEur: 1300 },
   ETF_ACC_BE: { rate: 0.0132, capEur: 4000 },
   BOND: { rate: 0.0012, capEur: 1300 },
+  COMMODITY: { rate: 0.0012, capEur: 1300 },
   FUND: { rate: 0.0012, capEur: 1300 },
   CRYPTO: { rate: 0, capEur: 0 },
   OTHER: { rate: 0.0035, capEur: 1600 },
