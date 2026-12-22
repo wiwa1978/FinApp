@@ -537,7 +537,7 @@ export function simulateCoastFire(base: FireBaseParams, coast: CoastParams): Coa
 
   // Build Coast & Barista trajectories from their trigger years
   let cBal = coastYear !== null ? states[coastYear]!.bal : 0;
-  let cBas = coastYear !== null ? states[coastYear]!.bas : 0;
+  const cBas = coastYear !== null ? states[coastYear]!.bas : 0;
   let bBal = baristaYear !== null ? states[baristaYear]!.bal : 0;
   let bBas = baristaYear !== null ? states[baristaYear]!.bas : 0;
 

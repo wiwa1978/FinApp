@@ -159,8 +159,28 @@ export default function ProductInsightsPage() {
   }, []);
 
   useEffect(() => {
-    void loadInsights(false);
-  }, [loadInsights]);
+    let cancelled = false;
+    apiRequest<AdminProductInsights>("/admin/finapp/insights")
+      .then((data) => {
+        if (!cancelled) {
+          setInsights(data);
+          setError(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load product insights");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   if (loading) {
     return (
