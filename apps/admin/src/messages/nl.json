@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Notes",
-    "description": "Your application"
+    "title": "FinApp Admin",
+    "description": "FinApp Beheerportaal"
   },
   "validation": {
     "secretRequired": "Voer het admingeheim in.",
